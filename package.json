@@ -1,0 +1,1 @@
+{"name":"cfsge-seasonal-giving-preview","version":"0.1.0","private":true,"description":"Five-screen CFSGE static website preview","scripts":{"start":"node serve.cjs","check":"node --check app.js && node --check serve.cjs"}}
