@@ -51,3 +51,69 @@
 /* M3 replaces pagination with its visible bottom Continue action. */
 .guide-bottom-action{flex-shrink:0;padding:12px 24px max(20px,env(safe-area-inset-bottom,0px));background:#fffdfa;}
 .guide-bottom-action>.button{width:100%;height:52px;font:600 16px/20px "Plus Jakarta Sans",sans-serif;background:#b9521a;}
+
+/* Render a complete circular coin, clipped only by the screen's left edge. */
+.gift-half-coin {
+  left: -120px;
+  top: 6px;
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  border: 7px solid #e8b23f;
+  overflow: hidden;
+  background: #467fba;
+  box-shadow: 0 5px 0 #756348, inset 0 0 0 2px #fff4d2;
+  padding: 2px;
+}
+.gift-half-coin > img {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  border-radius: 50%;
+  display: block;
+}
+
+/* User-supplied transparent artwork: preserve its original proportions. */
+.gift-half-coin {
+  left: 0;
+  width: 120px;
+  height: 249px;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  overflow: visible;
+  background: transparent;
+  box-shadow: none;
+}
+.gift-half-coin > img {
+  width: 120px;
+  height: 249px;
+  object-fit: contain;
+  border-radius: 0;
+}
+.gift-size-surface img {
+  width: 64px;
+  height: auto;
+  top: 50%;
+  transform: translateY(-50%);
+  object-fit: contain;
+}
+@media (max-width: 350px) {
+  .gift-size-surface img { width: 56px; }
+}
+
+/* All three guide pages share a non-scrolling action footer. */
+.guide-fixed-footer {
+  flex-shrink: 0;
+  padding: 0 24px max(16px, env(safe-area-inset-bottom, 0px));
+  background: #fffdfa;
+  z-index: 2;
+}
+.guide-fixed-footer .guide-pagination { height: 32px; padding-bottom: 0; }
+.guide-fixed-footer > .button {
+  width: 100%;
+  height: 54px;
+  font: 600 16px/20px "Plus Jakarta Sans", sans-serif;
+  background: #b9521a;
+}

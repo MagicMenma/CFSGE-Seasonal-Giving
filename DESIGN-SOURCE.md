@@ -47,3 +47,8 @@ G and H are represented by one interactive amount form. I is a cancellable timed
 L1 1732:11367; L2 1732:11368; L3 1732:11369; M1 1732:11372; M2 1763:7479; M3 1763:7480.
 
 L1–L3 are states of the same interactive coin size form. Each help icon opens M1 and preserves the source selection for returning. M1–M3 share a three-step guide with pagination and touch swipes. NFC and shopping cart pictures are discrete local Figma assets. Delivery and pickup submission remain outside this update.
+
+
+## N–P fulfillment screens
+
+N1 1732:11370; N2 1638:11550; O 1638:11338; P 1638:11359. Back buttons use Y=20. Pickup and mail share the delivery form. Confirmation content is explicitly a preview; no request/email/tracking service is connected.
