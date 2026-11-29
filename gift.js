@@ -1,6 +1,7 @@
 let giftSize = '';
 let giftBackRoute = '#thank-you';
 let giftHelpReturn = '#gift';
+let giftHelpAction = 'Continue';
 let giftHelpBack = '#gift';
 const giftRoutes = ['gift', 'coin-help'];
 const giftHelpIcon = '<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3M12 17h.01"/></svg>';
@@ -17,12 +18,12 @@ const coinGuides = [
 function coinHelpPage(option) {
   const step = Math.min(3,Math.max(1,Number(option)||1));
   const guide = coinGuides[step-1];
-  return `<div class="gift-guide-app"><main id="main" tabindex="-1" class="guide-scroll" aria-labelledby="guide-title"><header class="guide-header"><a class="gift-back" href="${step===1 ? giftHelpBack : '#coin-help/'+(step-1)}" aria-label="${step===1 ? (giftHelpBack.startsWith('#gift') ? 'Back to coin size selection' : 'Back to thank you') : 'Previous guide page'}">${uiIcon('back',20)}</a><span>Your CFSGE NFC coin</span></header><section class="guide-content route-enter"><p class="guide-eyebrow">${guide.eyebrow}</p><h1 id="guide-title">${guide.title}</h1><img class="guide-image ${step===1?'wide':'square'}" src="assets/${guide.image}" alt="${guide.alt}"><div class="guide-copy">${guide.body.map(p=>`<p>${p}</p>`).join('')}</div></section></main><footer class="guide-fixed-footer"><nav class="guide-pagination" aria-label="How the coin works pages">${coinGuides.map((g,i)=>`<a href="#coin-help/${i+1}" aria-label="Guide page ${i+1}: ${g.eyebrow}" ${i+1===step?'aria-current="step"':''}><span></span></a>`).join('')}</nav><a class="button orange" href="${step===3 ? giftHelpReturn : '#coin-help/'+(step+1)}">${step===3 ? 'Continue' : 'Next'}</a></footer></div>`;
+  return `<div class="gift-guide-app"><main id="main" tabindex="-1" class="guide-scroll" aria-labelledby="guide-title"><header class="guide-header"><a class="gift-back" href="${step===1 ? giftHelpBack : '#coin-help/'+(step-1)}" aria-label="${step===1 ? (giftHelpBack.startsWith('#gift') ? 'Back to coin size selection' : giftHelpBack.startsWith('#projects/') ? 'Back to projects' : 'Back to thank you') : 'Previous guide page'}">${uiIcon('back',20)}</a><span>Your CFSGE NFC coin</span></header><section class="guide-content route-enter"><p class="guide-eyebrow">${guide.eyebrow}</p><h1 id="guide-title">${guide.title}</h1><img class="guide-image ${step===1?'wide':'square'}" src="assets/${guide.image}" alt="${guide.alt}"><div class="guide-copy">${guide.body.map(p=>`<p>${p}</p>`).join('')}</div></section></main><footer class="guide-fixed-footer"><nav class="guide-pagination" aria-label="How the coin works pages">${coinGuides.map((g,i)=>`<a href="#coin-help/${i+1}" aria-label="Guide page ${i+1}: ${g.eyebrow}" ${i+1===step?'aria-current="step"':''}><span></span></a>`).join('')}</nav><a class="button orange" href="${step===3 ? giftHelpReturn : '#coin-help/'+(step+1)}">${step===3 ? giftHelpAction : 'Next'}</a></footer></div>`;
 }
 function giftRoutePage(route, option) { return route === 'gift' ? giftPage(option) : coinHelpPage(option); }
 function initGiftInteractions(route, option) {
   if (route === 'gift') {
-    document.querySelector('.gift-help').addEventListener('click',()=>{giftHelpReturn=location.hash;giftHelpBack=location.hash;});
+    document.querySelector('.gift-help').addEventListener('click',()=>{giftHelpReturn=location.hash;giftHelpBack=location.hash;giftHelpAction='Continue';});
     document.querySelectorAll('input[name="coinSize"]').forEach(input=>input.addEventListener('change',()=>{location.hash='gift/'+input.value;}));
     document.querySelector('#gift-next').addEventListener('click',()=>{
       if(!giftSize)return;

@@ -30,3 +30,17 @@
 主要改动文件为 app.js、index.html，新增 projects.js、projects.css 和 assets 中的项目素材；保留了现有 styles.css 的底部固定布局。
 
 先在本地打开 index.html 检查，确认后再提交并推送到 GitHub。此更新包尚未执行 Git 提交或线上发布。
+
+## 2026-11-29 — Community Stories
+- Added Q1 list, R donor notes, S1 impact stories and S2 playback preview state.
+- Stories navigation opens #community. Project tabs link #impact/winter and #community-notes/winter.
+- Post supports anonymous notes, validates input and safely renders text. Notes live in memory only and reset on refresh; no server or browser storage.
+- Audio controls demonstrate a 30-second playback state; no audio file is connected.
+- Verified three viewport sizes, fixed navigation, posting, tab persistence, reload reset, text escaping and existing routes.
+
+
+- Playback now expands into a seekable progress bar with remaining time. Separate waveform animates during playback and stops when paused; currently simulated until audio files are supplied. Verified seeking, pause, finish and replay.
+
+
+- All three story players now use assets/Winter01.mp3. Progress, remaining duration, pause and seeking follow the real audio. Web Audio analysis drives the waveform on HTTP/HTTPS; file previews retain animated bars. Leaving a route stops playback. Verified actual playback and seeking using a local HTTP server.
+
