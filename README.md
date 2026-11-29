@@ -36,3 +36,15 @@
 把本目录内容放在仓库根目录，确保 index.html 和 assets 直接可见。在 Settings → Pages 选择 Deploy from a branch、main、/ (root)。提交并推送修改后，等待 GitHub Pages 更新。
 
 所有素材路径均为相对路径，页面使用 hash 导航，适用于 GitHub Pages 的项目子目录。尚未替你执行 Git 提交或推送。
+
+## G–K 捐款流程预览
+
+- G：`#donation`，未选择金额。
+- H：`#donation/selected`，默认 $30 选中；也可以通过预设按钮或自定义输入达到这个状态。
+- I：`#handoff`，跳转提示与旋转动画，约 2.2 秒后进入支付演示；可以取消。
+- J：`#checkout`，CanadaHelps 风格的支付演示。示例资料只读，银行卡字段禁用，不提交任何支付或个人资料，不发送收据。
+- K：`#thank-you`，信封感谢页、匿名开关、分享入口，以及继续查看项目或了解 NFC 礼物的入口。
+
+入口：Winter 项目详情 → Donate to this project。最低演示金额为 $15，支持最多两位小数。感谢页上的 Diana 是设计中的示例姓名。匿名开关只影响当前预览，不会修改公开 Honour List。
+
+分享按钮在支持系统分享的浏览器中打开分享面板，否则复制公开网页链接；离线打开时会提示需要使用已发布的网址。

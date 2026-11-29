@@ -35,3 +35,9 @@ Updated A1–A3 onboarding and implemented B–E seasonal lists plus F project d
 - New coin artwork: 1732:11254 (graphic artwork only, without UI text or buttons)
 
 Season cards and detail content are semantic HTML. Photos are local Figma assets resized for web delivery. The selected winter detail is complete; cards for other projects show their own preview dialogs instead of inventing unavailable project detail content.
+
+## G–K selected donation screens — 2026-11-28
+
+G: 1638:12156; H: 1638:11068; I: 1638:11087; J: 1638:11094; K: 1638:11456.
+
+G and H are represented by one interactive amount form. I is a cancellable timed transition. J is visibly marked as a prototype with read-only example information and disabled card fields; no real payment integration or personal data submission occurs. K uses the exported envelope (1638:11457) and project badge (1638:11460) as discrete graphic assets, with HTML text and interactive controls. Export effect padding was removed from those two assets to match their original layout dimensions.
