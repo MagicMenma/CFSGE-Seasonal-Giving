@@ -44,3 +44,9 @@
 
 - All three story players now use assets/Winter01.mp3. Progress, remaining duration, pause and seeking follow the real audio. Web Audio analysis drives the waveform on HTTP/HTTPS; file previews retain animated bars. Leaving a route stops playback. Verified actual playback and seeking using a local HTTP server.
 
+
+- Added T (#completed/winter) and Q2 (#community/completed) from Figma. S1 Open now links to T. T back and Explore open projects both link to Q2. Q2 shows summer open at 0%, winter/games/fall completed at 100%. Existing Winter01.mp3 playback retained. Verified navigation, assets and fixed bottom navigation at three viewport sizes.
+
+
+- Entering T enables summer mode for the current tab, retained on refresh: Winter/Games/Spring completed at 100%, Summer open at 0%, Fall opens Sep 30. Navigation uses Q2. T Finished resets winter mode and returns to S1. Verified all season tabs, reload persistence and reset.
+

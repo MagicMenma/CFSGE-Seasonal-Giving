@@ -1,3 +1,13 @@
+let givingSeasonMode='winter';
+try{givingSeasonMode=sessionStorage.getItem('giving-season-mode')==='summer'?'summer':'winter';}catch{}
+function setGivingSeasonMode(mode){givingSeasonMode=mode;try{sessionStorage.setItem('giving-season-mode',mode);}catch{}}
+function seasonalProjectData(key){
+  const original=projectData[key];
+  if(givingSeasonMode!=='summer')return original;
+  if(['winter','games','spring'].includes(key))return {...original,state:'finished',status:'Completed',progress:100,days:'',footer:'All stories read',description:key==='winter'?'Coats, boots and hats funded. Thank you.':key==='games'?'Family games delivered. Thank you.':'Spring essentials funded. Thank you.'};
+  if(key==='summer')return {...original,state:'open',status:'Open now',progress:0,days:'New stories to come'};
+  return {...original,state:'upcoming',status:'Opens Sep 30',progress:0,days:'',footer:'Not taking gifts yet',description:'School supplies and fresh starts for local kids this fall.'};
+}
 /* Project screens share the same layout and data, so season changes stay consistent. */
 const projectSeasons = ['winter', 'spring', 'summer', 'fall'];
 const projectData = {
@@ -19,15 +29,15 @@ const uiIcon = (name, size = 24) => {
   return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths[name] || ''}</svg>`;
 };
 function bottomNavigation(season = 'winter', active = 'projects') {
-  return `<nav class="bottom-navigation" aria-label="App navigation"><a href="#projects/${season}" ${active==='projects'?'aria-current="page"':''}>${uiIcon('projects')}<span>Projects</span></a><a href="#community" ${active==='stories'?'aria-current="page"':''}>${uiIcon('stories')}<span>Stories</span></a></nav>`;
+  return `<nav class="bottom-navigation" aria-label="App navigation"><a href="#projects/${season}" ${active==='projects'?'aria-current="page"':''}>${uiIcon('projects')}<span>Projects</span></a><a href="#community${givingSeasonMode==='summer'?'/completed':''}" ${active==='stories'?'aria-current="page"':''}>${uiIcon('stories')}<span>Stories</span></a></nav>`;
 }
 function statusPill(data) {
   return `<span class="project-status ${data.state}">${data.state === 'open' ? '<i aria-hidden="true"></i>' : uiIcon(data.state === 'finished' ? 'check' : 'clock', 12)}${data.status}</span>`;
 }
 function projectCard(key) {
-  const data = projectData[key];
-  const target = key === 'winter' ? 'href="#project/winter"' : `href="#projects/${key === 'games' ? 'winter' : key}" data-project-preview="${key}"`;
-  return `<article class="project-card ${data.state}"><a class="project-photo-link" ${target} aria-label="Read about ${data.title}"><img class="project-photo" src="assets/${data.image}" alt="${data.alt}"></a><div class="project-card-content">${statusPill(data)}<h2><a ${target}>${data.title}</a></h2>${data.state === 'open' ? `<div class="compact-progress"><div class="progress-track" role="progressbar" aria-label="${data.title} funding progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${data.progress}"><span style="width:${data.progress}%"></span></div><span>${data.progress}%</span></div>` : `<p class="project-description">${data.description}</p>`}<div class="project-card-footer"><span>${data.days || data.footer}</span><a ${target}>${data.state === 'open' ? 'Give' : 'Read about it'} ${uiIcon('arrow', 18)}</a></div></div></article>`;
+  const data = seasonalProjectData(key);
+  const target = key === 'winter' ? (givingSeasonMode==='summer'?'href="#completed/winter"':'href="#project/winter"') : `href="#projects/${key === 'games' ? 'winter' : key}" data-project-preview="${key}"`;
+  return `<article class="project-card ${data.state}"><a class="project-photo-link" ${target} aria-label="Read about ${data.title}"><img class="project-photo" src="assets/${data.image}" alt="${data.alt}"></a><div class="project-card-content">${statusPill(data)}<h2><a ${target}>${data.title}</a></h2>${(data.state === 'open'||(givingSeasonMode==='summer'&&data.state==='finished')) ? `<div class="compact-progress"><div class="progress-track" role="progressbar" aria-label="${data.title} funding progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${data.progress}"><span style="width:${data.progress}%"></span></div><span>${data.progress}%</span></div>` : `<p class="project-description">${data.description}</p>`}<div class="project-card-footer"><span>${data.days || data.footer}</span><a ${target}>${data.state === 'open' ? 'Give' : 'Read about it'} ${uiIcon('arrow', 18)}</a></div></div></article>`;
 }
 let previousProjectSeason = 'winter';
 function projectsPage(season = 'winter') {
@@ -52,7 +62,7 @@ function projectDetailPage() {
 }
 function openProjectDialog(type, key) {
   const dialog = document.querySelector('#preview-end');
-  const data = key && projectData[key];
+  const data = key && seasonalProjectData(key);
   let heading, content;
   if (data) {
     heading = data.title;
@@ -80,7 +90,7 @@ function openProjectDialog(type, key) {
 }
 function initProjectInteractions() {
   document.querySelector('[data-donate]')?.addEventListener('click',()=>{location.hash='donation';});
-  document.querySelectorAll('[data-preview]').forEach(button => button.addEventListener('click', () => { if(button.dataset.preview==='gift'){giftBackRoute=location.hash;const fromProjects=location.hash.startsWith('#projects/');giftHelpReturn=fromProjects?'#projects/winter':'#gift';giftHelpBack=location.hash;giftHelpAction=fromProjects?'Got it!':'Continue';location.hash='coin-help/1';}else openProjectDialog(button.dataset.preview); }));
+  document.querySelectorAll('[data-preview]').forEach(button => button.addEventListener('click', () => { if(button.dataset.preview==='gift'){giftBackRoute=location.hash;const fromProjects=location.hash.startsWith('#projects/');giftHelpReturn=fromProjects?('#projects/'+(givingSeasonMode==='summer'?'summer':'winter')):'#gift';giftHelpBack=location.hash;giftHelpAction=fromProjects?'Got it!':'Continue';location.hash='coin-help/1';}else openProjectDialog(button.dataset.preview); }));
   document.querySelectorAll('[data-project-preview]').forEach(link => link.addEventListener('click', event => { event.preventDefault(); openProjectDialog('project', link.dataset.projectPreview); }));
   const dialog = document.querySelector('#preview-end');
   dialog.onclick = event => { if (event.target === dialog) { const box = dialog.getBoundingClientRect(); if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) dialog.close(); } };

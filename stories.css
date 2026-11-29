@@ -32,3 +32,10 @@
 
 .impact-copy.is-playing .impact-wave i{background:#b9521a}
 
+
+.completed-view{background:#f3eee6;color:#172a3a;font-family:"Plus Jakarta Sans",Arial,sans-serif}
+.hero-status a.project-status{text-decoration:none;cursor:pointer}.hero-status a.project-status:focus-visible{outline:2px solid #172a3a;outline-offset:4px}
+.project-complete-notice{margin:28px 24px 26px;padding:20px 16px;background:#fbe6d7;border-radius:18px;box-shadow:0 5px 15px #49351a10}.project-complete-notice h2{font-size:17px;line-height:24px;margin:0 0 10px;font-weight:600}.project-complete-notice p{font-size:14px;line-height:20px;margin:0 0 15px}.project-complete-notice a{font-size:14px;font-weight:600;color:#a44616;text-decoration:none}.completed-app .impact-panel>h2{font-size:20px;line-height:26px;margin-bottom:3px}.completed-story-caption{font-size:12px;line-height:17px;color:#978b7a;margin:0 0 20px}.completed-app .impact-copy blockquote{border-left:2px solid #c46631;padding-left:10px}.completed-app .impact-date:after{content:"";height:1px;flex:1;background:#e4d8c8}.completed-season{font-size:12px;line-height:18px;color:#a5481b;margin:0 0 7px}.q2-app .project-card-footer>a{padding:7px 12px;background:#f2e6d3;border-radius:24px}.q2-app .project-card-footer{margin-top:10px}.q2-app .community-card .project-card-content{padding:14px 13px}.q2-app .community-scroll header>p{margin-bottom:20px}
+
+.hero-status button.project-status{border:0;font-family:inherit;cursor:pointer}.hero-status button.project-status:focus-visible{outline:2px solid #b9521a;outline-offset:3px}
+
