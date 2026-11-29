@@ -80,7 +80,7 @@ function openProjectDialog(type, key) {
 }
 function initProjectInteractions() {
   document.querySelector('[data-donate]')?.addEventListener('click',()=>{location.hash='donation';});
-  document.querySelectorAll('[data-preview]').forEach(button => button.addEventListener('click', () => openProjectDialog(button.dataset.preview)));
+  document.querySelectorAll('[data-preview]').forEach(button => button.addEventListener('click', () => { if(button.dataset.preview==='gift'){giftBackRoute=location.hash;location.hash='gift';}else openProjectDialog(button.dataset.preview); }));
   document.querySelectorAll('[data-project-preview]').forEach(link => link.addEventListener('click', event => { event.preventDefault(); openProjectDialog('project', link.dataset.projectPreview); }));
   const dialog = document.querySelector('#preview-end');
   dialog.onclick = event => { if (event.target === dialog) { const box = dialog.getBoundingClientRect(); if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) dialog.close(); } };

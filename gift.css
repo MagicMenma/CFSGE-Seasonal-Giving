@@ -1,0 +1,49 @@
+.gift-view,.coin-help-view{background:#f3eee6;font-family:'Plus Jakarta Sans',Arial,sans-serif;color:#172a3a}
+.gift-app,.gift-guide-app{width:390px;max-width:100%;margin:auto;background:linear-gradient(#f6e7cf,#fbf5eb 45%,#fffdfa);min-height:100vh;min-height:100dvh;color:#172a3a}
+.gift-screen{min-height:844px;padding-top:18px;padding-bottom:40px;overflow:hidden}
+.gift-navigation{height:48px;margin:0 24px 12px 32px;display:flex;align-items:center;justify-content:space-between}
+.gift-back{display:grid;place-items:center;width:44px;height:44px;flex-shrink:0;border-radius:50%;background:white;border:1px solid #e4dccf;color:#172a3a;text-decoration:none}
+.gift-help{display:grid;place-items:center;width:48px;height:48px;color:#b9521a;text-decoration:none}
+.gift-screen>h1{font-size:28px;line-height:34px;font-weight:600;letter-spacing:-.7px;margin:0 26px}
+.gift-hero{height:240px;margin-top:32px;position:relative}
+.gift-half-coin{position:absolute;left:0;top:6px;width:120px;height:240px;object-fit:fill}
+.gift-introduction{position:absolute;left:142px;top:38px;right:25px}
+.gift-free-tag{display:inline-block;padding:4px 8px;border-radius:14px;background:#fff7f0;color:#8a3b10;font-size:9px;line-height:13px;font-weight:800;white-space:nowrap}
+.gift-introduction>p{font-size:14px;line-height:20px;color:#77706a;margin:14px 0 0}
+.gift-sizes{margin:26px 43px 0;border-top:1px solid #f4c6a6;padding-top:16px}
+.gift-sizes h2{font-size:12px;line-height:18px;color:#0e4a6b;font-weight:700;margin:0 0 10px}
+.gift-size-options{display:grid;grid-template-columns:1.5fr 1fr;gap:5px}
+.gift-size-option{position:relative;cursor:pointer;min-width:0}
+.gift-size-option>input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;z-index:2;cursor:pointer}
+.gift-size-surface{position:relative;display:flex;flex-direction:column;justify-content:center;gap:4px;min-height:69px;padding:10px 13px;background:#fff;border:1px solid #e4dccf;border-radius:12px;overflow:hidden;color:#0e4a6b;transition:background .15s,border-color .15s,opacity .15s}
+.gift-size-surface strong{font-size:16px;line-height:23px;font-weight:600;letter-spacing:-.5px;position:relative;z-index:1}
+.gift-size-surface small{font-size:12.8px;line-height:18px;color:#77706a;position:relative;z-index:1}
+.gift-size-surface img{position:absolute;right:0;top:0;width:55px;height:69px}
+.gift-size-option>input:checked+.gift-size-surface{border:2px solid #b9521a;padding:9px 12px}
+.gift-size-option>input:focus-visible+.gift-size-surface{outline:3px solid #bf7417;outline-offset:3px}
+.gift-size-option.not-selected .gift-size-surface{opacity:.6}
+.gift-actions{margin:55px 32px 0;display:flex;flex-direction:column;gap:17px}
+.gift-actions>.button{width:100%;height:52px;min-height:52px;background:#b9521a;font:600 16px/20px 'Plus Jakarta Sans',sans-serif;padding-inline:8px}
+.gift-actions>.button:disabled{background:#f0ece4;color:#9a9183}
+.gift-actions>.gift-skip{height:44px;min-height:44px;border:1.5px solid #172a3a;background:white;color:#172a3a;border-radius:28px}
+.gift-guide-app{height:100vh;height:100dvh;min-height:0;display:flex;flex-direction:column;overflow:hidden}
+.guide-scroll{flex:1;min-height:0;overflow-y:auto;scrollbar-width:none;padding:20px 24px 32px}
+.guide-header{display:flex;align-items:center;height:44px;gap:44px;white-space:nowrap}
+.guide-header>span{font-size:16px;line-height:24px;font-weight:600;letter-spacing:-.5px}
+.guide-content{margin-top:32px}
+.guide-eyebrow{font-size:12px;line-height:18px;font-weight:800;color:#8a3b10;margin:0 0 8px}
+.guide-content>h1{font-size:28px;line-height:34px;font-weight:600;letter-spacing:-.7px;margin:0 0 20px}
+.guide-image{height:218px;object-fit:contain;margin:auto auto 20px}
+.guide-image.wide{width:342px;height:242px;border-radius:20px;object-fit:cover}
+.guide-image.square{width:218px}
+.guide-copy p{font-size:17px;line-height:26px;margin:0 0 26px}
+.guide-copy p:last-child{margin-bottom:0}
+.guide-continue{width:calc(100% - 16px);height:52px;margin:32px 8px 0;background:#b9521a;font-size:16px}
+.guide-pagination{height:56px;flex-shrink:0;display:flex;align-items:center;justify-content:center;gap:8px;padding-bottom:env(safe-area-inset-bottom,0px)}
+.guide-pagination a{width:32px;height:28px;display:flex;align-items:center;justify-content:center;position:relative}
+.guide-pagination a:before{content:'';position:absolute;inset:-7px -4px}
+.guide-pagination span{width:32px;height:4px;background:#e6d6bf;border-radius:3px}
+.guide-pagination [aria-current] span{background:#b9521a}
+@media(max-width:600px){.gift-app,.gift-guide-app{width:100%}}
+@media(max-width:350px){.gift-screen>h1{font-size:26px;margin-inline:22px}.gift-navigation{margin-left:24px}.gift-introduction{left:128px;right:18px}.gift-introduction>p{font-size:13px;line-height:19px}.gift-sizes{margin-inline:24px}.gift-actions{margin-inline:24px}.gift-actions>.button{font-size:14px}.gift-size-surface{padding-inline:10px}.gift-size-surface strong{font-size:14px}.gift-size-surface small{font-size:11px}.gift-size-surface img{width:45px}.guide-header{gap:20px}.guide-header>span{font-size:15px}.guide-content>h1{font-size:24px;line-height:31px}.guide-copy p{font-size:16px;line-height:25px}}
+@media(prefers-reduced-motion:reduce){.gift-size-surface{transition:none}}

@@ -40,7 +40,7 @@ function onboarding(route) {
   return `<main id="main" tabindex="-1" class="onboarding ${route}" aria-labelledby="intro-title"><div class="intro-visual">${welcome?`<img class="welcome-photo" src="${A}welcome-hero.png" alt="Hands gently holding a pink heart">`:stories?storyCard():`<img class="story-coin-hero" src="${A}coin-hero.png" alt="CFSGE Foundation Winter 2026 NFC story coin with a keychain loop">`}</div><section class="intro-sheet">${welcome?`<img class="small-coin" src="${A}coin-winter.png" alt="Winter 2026 coin">`:''}<p class="intro-eyebrow">${welcome?'SEASONAL GIVING':stories?'HOW IT WORKS':'YOUR STORY COIN'}</p><h1 id="intro-title">${title}</h1>${welcome?'':`<p class="intro-description">${subtitle}</p>`}<div class="intro-actions">${dots(index)}${index<2?`<a class="button orange" href="#${welcome?'stories':'coin'}">Next</a>`:'<button class="button orange" id="see-projects">See projects</button>'}</div></section></main>`;
 }
 
-const titles={home:'CFSGE Foundation · Seasonal Giving',connect:'Continue to Seasonal Giving · CFSGE',welcome:'Welcome · Seasonal Giving',stories:'Hear what your gift did · Seasonal Giving',coin:'Your story coin · Seasonal Giving',projects:'Projects · Seasonal Giving',project:'Winter gifts for 120 families · Seasonal Giving',donation:'Choose amount · Seasonal Giving',handoff:'Going to CanadaHelps · Preview',checkout:'CanadaHelps payment · Preview', 'thank-you':'Thank you · Seasonal Giving'};
+const titles={home:'CFSGE Foundation · Seasonal Giving',connect:'Continue to Seasonal Giving · CFSGE',welcome:'Welcome · Seasonal Giving',stories:'Hear what your gift did · Seasonal Giving',coin:'Your story coin · Seasonal Giving',projects:'Projects · Seasonal Giving',project:'Winter gifts for 120 families · Seasonal Giving',donation:'Choose amount · Seasonal Giving',handoff:'Going to CanadaHelps · Preview',checkout:'CanadaHelps payment · Preview', 'thank-you':'Thank you · Seasonal Giving',gift:'Choose your free NFC coin gift', 'coin-help':'How the coin works · CFSGE'};
 function render() {
   clearTimeout(donationTransitionTimer);
   const requested=location.hash.slice(1)||'home';
@@ -53,9 +53,10 @@ function render() {
   const [routeKey, routeOption] = requested.split('/');
   const route=Object.hasOwn(titles,routeKey)?routeKey:'home';
   document.body.className=['welcome','stories','coin'].includes(route)?'intro-view':`${route}-view`;
-  app.innerHTML=route==='home'?homepage():route==='connect'?connect():route==='projects'?projectsPage(routeOption):route==='project'?projectDetailPage():donationRoutes.includes(route)?donationPage(route,routeOption):onboarding(route);
+  app.innerHTML=route==='home'?homepage():route==='connect'?connect():route==='projects'?projectsPage(routeOption):route==='project'?projectDetailPage():donationRoutes.includes(route)?donationPage(route,routeOption):giftRoutes.includes(route)?giftRoutePage(route,routeOption):onboarding(route);
   initProjectInteractions();
   initDonationInteractions(route);
+  initGiftInteractions(route,routeOption);
   document.title=route==='projects'?`${projectSeasons.includes(routeOption) ? routeOption[0].toUpperCase()+routeOption.slice(1) : 'Winter'} projects · Seasonal Giving`:titles[route];
   window.scrollTo(0,0);
   document.querySelector('#main')?.focus({preventScroll:true});

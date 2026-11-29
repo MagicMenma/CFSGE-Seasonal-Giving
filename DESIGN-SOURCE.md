@@ -41,3 +41,9 @@ Season cards and detail content are semantic HTML. Photos are local Figma assets
 G: 1638:12156; H: 1638:11068; I: 1638:11087; J: 1638:11094; K: 1638:11456.
 
 G and H are represented by one interactive amount form. I is a cancellable timed transition. J is visibly marked as a prototype with read-only example information and disabled card fields; no real payment integration or personal data submission occurs. K uses the exported envelope (1638:11457) and project badge (1638:11460) as discrete graphic assets, with HTML text and interactive controls. Export effect padding was removed from those two assets to match their original layout dimensions.
+
+## L–M gift and guide pages
+
+L1 1732:11367; L2 1732:11368; L3 1732:11369; M1 1732:11372; M2 1763:7479; M3 1763:7480.
+
+L1–L3 are states of the same interactive coin size form. Each help icon opens M1 and preserves the source selection for returning. M1–M3 share a three-step guide with pagination and touch swipes. NFC and shopping cart pictures are discrete local Figma assets. Delivery and pickup submission remain outside this update.
