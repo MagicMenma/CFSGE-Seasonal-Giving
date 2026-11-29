@@ -56,3 +56,6 @@
 
 - Link to my NFC coin now calls NDEFReader.write with a URL record for https://magicmenma.github.io/CFSGE-Seasonal-Giving/#summer-story and overwrite enabled. Updates NFC badges only on successful hardware API completion. Includes unsupported/HTTPS guidance, permission and write errors, retry, cancel/route abort and 60-second timeout. Mock API tests passed; physical Android NFC test pending.
 
+
+- Simplified NFC states: unsupported browser shows yellow warning and disabled write button; Apple devices attempt clipboard copy on click and show NFC Tools instructions with retry/manual fallback. Android waiting shows local guide-tap.png and focused instructions plus Cancel. Confirmed clipboard outcomes, mock NFC success/errors/retry/cancel, and mobile visuals.
+

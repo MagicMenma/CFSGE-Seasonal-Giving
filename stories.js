@@ -192,18 +192,41 @@ function openNfcProjectDialog(trigger){
   const confirm=dialog.querySelector('[data-confirm-nfc]');
   const status=document.createElement('p');status.className='nfc-write-status';status.setAttribute('role','status');status.setAttribute('aria-live','polite');confirm.before(status);
   dialog.querySelector('.nfc-project-description').textContent='This replaces the link currently stored on your coin. Next time you tap it, the summer project will open.';
+  const url='https://magicmenma.github.io/CFSGE-Seasonal-Giving/#summer-story';
+  const heading=dialog.querySelector('#end-heading');
+  const summary=dialog.querySelector('.nfc-project-summary');
+  const description=dialog.querySelector('.nfc-project-description');
+  const cancel=dialog.querySelector('[data-cancel-nfc]');
+  const visual=document.createElement('div');visual.className='nfc-state-visual';visual.hidden=true;heading.before(visual);
+  const warning='<svg width="64" height="60" viewBox="0 0 64 60" aria-hidden="true"><path d="M28 7a4.6 4.6 0 0 1 8 0l26 45a4.6 4.6 0 0 1-4 7H6a4.6 4.6 0 0 1-4-7Z" fill="#e9b83e"/><path d="M32 21v16" stroke="#65501c" stroke-width="4" stroke-linecap="round"/><circle cx="32" cy="46" r="2.5" fill="#65501c"/></svg>';
+  function setState(state){
+    dialog.dataset.nfcState=state;
+    const simple=state!=='confirm';summary.hidden=simple;description.hidden=simple;heading.classList.toggle('nfc-visually-hidden',simple);visual.hidden=!simple;
+    if(state==='waiting'){visual.innerHTML='<img src="assets/guide-tap.png" alt="Hold your NFC coin against the upper back of your phone">';confirm.hidden=true;}
+    else if(state==='unsupported'){visual.innerHTML=warning;confirm.disabled=true;confirm.hidden=false;}
+    else if(state==='success'){heading.classList.remove('nfc-visually-hidden');visual.innerHTML='<svg width="64" height="64" viewBox="0 0 64 64" fill="none" stroke="#b9521a" stroke-width="4" aria-hidden="true"><circle cx="32" cy="32" r="27"/><path d="m19 32 9 9 18-21" stroke-linecap="round" stroke-linejoin="round"/></svg>';confirm.hidden=true;}
+    else if(state==='error'){visual.innerHTML=warning;confirm.hidden=false;confirm.disabled=false;}
+  }
+  async function appleInstructions(){
+    const instructions=document.createElement('div');instructions.className='nfc-apple-instructions';
+    instructions.innerHTML='<p class="nfc-copy-feedback" role="status">Copying project link…</p><ol><li>Download <a href="https://apps.apple.com/app/nfc-tools/id1252962749" target="_blank" rel="noopener noreferrer">NFC Tools by wakdev</a>, or open it if installed.</li><li>Choose <strong>Write → Add a record → URL / URI</strong>.</li><li>Paste the copied link, then tap <strong>OK</strong>.</li><li>Tap <strong>Write</strong> and hold your coin near the top of your iPhone until writing is complete.</li></ol><button type="button" class="nfc-copy-again">Copy project link</button><input class="nfc-manual-link" readonly aria-label="Project link to copy" hidden>';
+    status.after(instructions);const feedback=instructions.querySelector('.nfc-copy-feedback');
+    const copy=async()=>{try{await navigator.clipboard.writeText(url);if(!dialog.open)return;feedback.textContent='Copied to clipboard.';instructions.querySelector('.nfc-manual-link').hidden=true;}catch{if(!dialog.open)return;feedback.textContent='Copy was blocked. Tap Copy project link, or select and copy the link below.';const field=instructions.querySelector('input');field.value=url;field.hidden=false;field.onclick=()=>field.select();}};
+    instructions.querySelector('button').onclick=copy;await copy();
+  }
   confirm.onclick=async()=>{
     if(confirm.disabled)return;
-    if(!window.isSecureContext||location.protocol==='file:'){
-      status.textContent='Open the published HTTPS website in Chrome on an NFC-enabled Android phone to write your coin.';return;
+    const apple=/iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent)||navigator.platform==='MacIntel';
+    if(!('NDEFReader' in window)||!window.isSecureContext||location.protocol==='file:'||window.top!==window.self){
+      setState('unsupported');heading.textContent='NFC writing unavailable';cancel.textContent='Close';
+      status.textContent="This browser cannot write NFC tags. Use Chrome on an NFC-enabled Android phone.";
+      if(apple)await appleInstructions();
+      return;
     }
-    if(!('NDEFReader' in window)){
-      status.textContent='This browser cannot write NFC tags. Use Chrome on an NFC-enabled Android phone. iPhone browsers are not supported.';return;
-    }
-    if(window.top!==window.self){status.textContent='Open this website directly in a browser tab to write your coin.';return;}
     writeController=new AbortController();const controller=writeController;
+    setState('waiting');
     confirm.disabled=true;confirm.textContent='Waiting for your coin…';
-    const cancel=dialog.querySelector('[data-cancel-nfc]');cancel.textContent='Cancel';
+    cancel.textContent='Cancel';
     status.textContent='Allow NFC access, then hold your coin against the back of your phone. Keep it there until writing finishes.';
     let timedOut=false;
     timeout=setTimeout(()=>{timedOut=true;controller.abort();},60000);
@@ -213,19 +236,23 @@ function openNfcProjectDialog(trigger){
       if(controller.signal.aborted||!dialog.open)return;
       linkedNfcProject='summer';savedStories.add('summer');
       document.querySelectorAll('[data-save-story]').forEach(button=>{const key=button.dataset.saveStory;button.innerHTML=storyStar(savedStories.has(key),key===linkedNfcProject);button.setAttribute('aria-pressed',String(savedStories.has(key)));button.setAttribute('aria-label',(savedStories.has(key)?'Unsave':'Save')+' '+projectData[key].title);});
+      setState('success');
       dialog.querySelector('#end-heading').textContent='Successfully written';
       status.textContent='Your coin now opens the summer project. You can remove it from your phone.';
       confirm.hidden=true;cancel.textContent='Done';
     }catch(error){
-      if(!dialog.open)return;
+      if(!dialog.open||(controller.signal.aborted&&!timedOut))return;
+      setState('error');heading.textContent='NFC writing failed';
       const messages={NotAllowedError:'NFC permission was denied. Allow NFC access in Chrome and try again.',NotSupportedError:'NFC is unavailable. Check that this phone and tag support NFC and NDEF writing.',NotReadableError:'Could not write the coin. Turn NFC on, use a writable NDEF tag, and hold it steady against your phone.',NetworkError:'The coin could not be written. Keep it steady and check that it is writable.',AbortError:timedOut?'No coin was written within 60 seconds. Try again when your coin is ready.':'Writing was cancelled.'};
       status.textContent=messages[error.name]||'Writing failed. Check that NFC is on and the coin is writable, then try again.';
       confirm.textContent='Try again';cancel.textContent='Not now';
-    }finally{clearTimeout(timeout);confirm.disabled=false;}
+    }finally{clearTimeout(timeout);if(dialog.dataset.nfcState!=='unsupported')confirm.disabled=false;}
   };
-  dialog.addEventListener('close',()=>{dialog.classList.remove('nfc-project-dialog');trigger?.focus();},{once:true});
+  dialog.addEventListener('close',()=>{delete dialog.dataset.nfcState;dialog.classList.remove('nfc-project-dialog');trigger?.focus();},{once:true});
   dialog.showModal();
 }
 function initSummerInteractions(){
  document.querySelectorAll('[data-read-summer]').forEach(button=>button.addEventListener('click',()=>{const story=summerStories[Number(button.dataset.readSummer)],dialog=document.querySelector('#preview-end');dialog.innerHTML='<h2 id="end-heading">'+story.title+'</h2><img class="dialog-project-photo" src="assets/'+story.image+'" alt="'+story.alt+'"><blockquote>“'+story.quote+'”</blockquote><p>'+story.description+'</p><form method="dialog"><button class="button orange">Close</button></form>';dialog.showModal();}));
 }
+
+
