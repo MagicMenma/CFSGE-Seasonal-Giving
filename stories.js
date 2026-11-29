@@ -209,10 +209,10 @@ function openNfcProjectDialog(trigger){
   }
   async function appleInstructions(){
     const instructions=document.createElement('div');instructions.className='nfc-apple-instructions';
-    instructions.innerHTML='<p class="nfc-copy-feedback" role="status">Copying project link…</p><ol><li>Download <a href="https://apps.apple.com/app/nfc-tools/id1252962749" target="_blank" rel="noopener noreferrer">NFC Tools by wakdev</a>, or open it if installed.</li><li>Choose <strong>Write → Add a record → URL / URI</strong>.</li><li>Paste the copied link, then tap <strong>OK</strong>.</li><li>Tap <strong>Write</strong> and hold your coin near the top of your iPhone until writing is complete.</li></ol><button type="button" class="nfc-copy-again">Copy project link</button><input class="nfc-manual-link" readonly aria-label="Project link to copy" hidden>';
+    instructions.innerHTML='<p class="nfc-copy-feedback" role="status">Copying project link…</p><ol><li>Download <a href="https://apps.apple.com/app/nfc-tools/id1252962749" target="_blank" rel="noopener noreferrer">NFC Tools by wakdev</a>, or open it if installed.</li><li>Choose <strong>Write → Add a record → URL / URI</strong>.</li><li>Paste the copied link, then tap <strong>OK</strong>.</li><li>Tap <strong>Write</strong> and hold your coin near the top of your iPhone until writing is complete.</li></ol><input class="nfc-manual-link" readonly aria-label="Project link to copy" hidden>';
     status.after(instructions);const feedback=instructions.querySelector('.nfc-copy-feedback');
-    const copy=async()=>{try{await navigator.clipboard.writeText(url);if(!dialog.open)return;feedback.textContent='Copied to clipboard.';instructions.querySelector('.nfc-manual-link').hidden=true;}catch{if(!dialog.open)return;feedback.textContent='Copy was blocked. Tap Copy project link, or select and copy the link below.';const field=instructions.querySelector('input');field.value=url;field.hidden=false;field.onclick=()=>field.select();}};
-    instructions.querySelector('button').onclick=copy;await copy();
+    const copy=async()=>{try{await navigator.clipboard.writeText(url);if(!dialog.open)return;feedback.textContent='Copied to clipboard.';instructions.querySelector('.nfc-manual-link').hidden=true;}catch{if(!dialog.open)return;feedback.textContent='Automatic copying was blocked. Select and copy the link below.';const field=instructions.querySelector('input');field.value=url;field.hidden=false;field.onclick=()=>field.select();}};
+    await copy();
   }
   confirm.onclick=async()=>{
     if(confirm.disabled)return;
@@ -254,5 +254,6 @@ function openNfcProjectDialog(trigger){
 function initSummerInteractions(){
  document.querySelectorAll('[data-read-summer]').forEach(button=>button.addEventListener('click',()=>{const story=summerStories[Number(button.dataset.readSummer)],dialog=document.querySelector('#preview-end');dialog.innerHTML='<h2 id="end-heading">'+story.title+'</h2><img class="dialog-project-photo" src="assets/'+story.image+'" alt="'+story.alt+'"><blockquote>“'+story.quote+'”</blockquote><p>'+story.description+'</p><form method="dialog"><button class="button orange">Close</button></form>';dialog.showModal();}));
 }
+
 
 
