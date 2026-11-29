@@ -122,3 +122,16 @@
   gap: 6px;
   padding: 0;
 }
+
+/* Project detail: compact bottom navigation matching the selected Figma instance. */
+.project-view .bottom-navigation {
+  height: calc(69px + env(safe-area-inset-bottom, 0px));
+  padding: 8px 24px calc(8px + env(safe-area-inset-bottom, 0px));
+  column-gap: 16px;
+}
+.project-view .bottom-navigation > a,
+.project-view .bottom-navigation > button {
+  height: 52px;
+  gap: 6px;
+  padding: 0;
+}
