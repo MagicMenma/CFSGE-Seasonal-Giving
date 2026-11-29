@@ -53,3 +53,6 @@
 
 - Added U1 confirmation overlay on Q2 summer favourite button, with cancel and local prototype linking. Added S3 (#summer-story) with three summer photos and stories; audio slots intentionally empty. Summer notes kept separate from winter notes. Verified modal actions, badges, S3 links, images, notes and mobile layout.
 
+
+- Link to my NFC coin now calls NDEFReader.write with a URL record for https://magicmenma.github.io/CFSGE-Seasonal-Giving/#summer-story and overwrite enabled. Updates NFC badges only on successful hardware API completion. Includes unsupported/HTTPS guidance, permission and write errors, retry, cancel/route abort and 60-second timeout. Mock API tests passed; physical Android NFC test pending.
+

@@ -44,3 +44,5 @@
 
 #preview-end.nfc-project-dialog h2{font-family:'Plus Jakarta Sans',Arial,sans-serif;font-weight:600}
 
+
+.nfc-write-status{font:14px/21px "Plus Jakarta Sans",Arial,sans-serif;color:#172a3a;margin:12px 0}.nfc-write-status:empty{display:none}.nfc-project-dialog button:disabled{opacity:.65;cursor:wait}.nfc-project-dialog [hidden]{display:none!important}

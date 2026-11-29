@@ -184,7 +184,45 @@ function openNfcProjectDialog(trigger){
   dialog.classList.add('nfc-project-dialog');
   dialog.innerHTML='<h2 id="end-heading">Link this project<br>to your NFC coin?</h2><div class="nfc-project-summary"><p>SUMMER · OPEN NOW</p><h3>Send 20 kids to summer camp</h3></div><p class="nfc-project-description">Next time you tap your coin, you’ll directly open this project.</p><button class="button orange" type="button" data-confirm-nfc>Link to my NFC coin</button><button class="nfc-not-now" type="button" data-cancel-nfc>Not now</button>';
   dialog.querySelector('[data-cancel-nfc]').onclick=()=>dialog.close();
-  dialog.querySelector('[data-confirm-nfc]').onclick=()=>{linkedNfcProject='summer';savedStories.add('summer');dialog.close();document.querySelectorAll('[data-save-story]').forEach(button=>{const key=button.dataset.saveStory;button.innerHTML=storyStar(savedStories.has(key),key===linkedNfcProject);button.setAttribute('aria-pressed',String(savedStories.has(key)));button.setAttribute('aria-label',(savedStories.has(key)?'Unsave':'Save')+' '+projectData[key].title);});};
+  let writeController,timeout;
+  const cancelWrite=()=>{clearTimeout(timeout);writeController?.abort();};
+  dialog.addEventListener('close',cancelWrite,{once:true});
+  dialog.addEventListener('cancel',cancelWrite,{once:true});
+  window.addEventListener('hashchange',()=>{cancelWrite();if(dialog.open)dialog.close();},{once:true});
+  const confirm=dialog.querySelector('[data-confirm-nfc]');
+  const status=document.createElement('p');status.className='nfc-write-status';status.setAttribute('role','status');status.setAttribute('aria-live','polite');confirm.before(status);
+  dialog.querySelector('.nfc-project-description').textContent='This replaces the link currently stored on your coin. Next time you tap it, the summer project will open.';
+  confirm.onclick=async()=>{
+    if(confirm.disabled)return;
+    if(!window.isSecureContext||location.protocol==='file:'){
+      status.textContent='Open the published HTTPS website in Chrome on an NFC-enabled Android phone to write your coin.';return;
+    }
+    if(!('NDEFReader' in window)){
+      status.textContent='This browser cannot write NFC tags. Use Chrome on an NFC-enabled Android phone. iPhone browsers are not supported.';return;
+    }
+    if(window.top!==window.self){status.textContent='Open this website directly in a browser tab to write your coin.';return;}
+    writeController=new AbortController();const controller=writeController;
+    confirm.disabled=true;confirm.textContent='Waiting for your coin…';
+    const cancel=dialog.querySelector('[data-cancel-nfc]');cancel.textContent='Cancel';
+    status.textContent='Allow NFC access, then hold your coin against the back of your phone. Keep it there until writing finishes.';
+    let timedOut=false;
+    timeout=setTimeout(()=>{timedOut=true;controller.abort();},60000);
+    try{
+      const writer=new NDEFReader();
+      await writer.write({records:[{recordType:'url',data:'https://magicmenma.github.io/CFSGE-Seasonal-Giving/#summer-story'}]},{overwrite:true,signal:controller.signal});
+      if(controller.signal.aborted||!dialog.open)return;
+      linkedNfcProject='summer';savedStories.add('summer');
+      document.querySelectorAll('[data-save-story]').forEach(button=>{const key=button.dataset.saveStory;button.innerHTML=storyStar(savedStories.has(key),key===linkedNfcProject);button.setAttribute('aria-pressed',String(savedStories.has(key)));button.setAttribute('aria-label',(savedStories.has(key)?'Unsave':'Save')+' '+projectData[key].title);});
+      dialog.querySelector('#end-heading').textContent='Successfully written';
+      status.textContent='Your coin now opens the summer project. You can remove it from your phone.';
+      confirm.hidden=true;cancel.textContent='Done';
+    }catch(error){
+      if(!dialog.open)return;
+      const messages={NotAllowedError:'NFC permission was denied. Allow NFC access in Chrome and try again.',NotSupportedError:'NFC is unavailable. Check that this phone and tag support NFC and NDEF writing.',NotReadableError:'Could not write the coin. Turn NFC on, use a writable NDEF tag, and hold it steady against your phone.',NetworkError:'The coin could not be written. Keep it steady and check that it is writable.',AbortError:timedOut?'No coin was written within 60 seconds. Try again when your coin is ready.':'Writing was cancelled.'};
+      status.textContent=messages[error.name]||'Writing failed. Check that NFC is on and the coin is writable, then try again.';
+      confirm.textContent='Try again';cancel.textContent='Not now';
+    }finally{clearTimeout(timeout);confirm.disabled=false;}
+  };
   dialog.addEventListener('close',()=>{dialog.classList.remove('nfc-project-dialog');trigger?.focus();},{once:true});
   dialog.showModal();
 }
