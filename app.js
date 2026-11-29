@@ -36,11 +36,11 @@ function onboarding(route) {
   const welcome = route==='welcome', stories = route==='stories';
   const index = welcome?0:stories?1:2;
   const title = welcome?'Together, we make<br>a lasting impact.':stories?'Hear what<br>your gift did':'Keep the<br>story close';
-  const subtitle = stories?'Short stories and voice notes from the families arrive by email. No app, no account needed.':'We’ll provide a free coin keychain. Tap it with your phone to open your project’s stories.';
-  return `<main id="main" tabindex="-1" class="onboarding ${route}" aria-labelledby="intro-title"><div class="intro-visual">${welcome?`<img class="welcome-photo" src="${A}welcome-hero.png" alt="Hands gently holding a pink heart">`:stories?storyCard():`<img class="large-coin" src="${A}coin-foundation.png" alt="CFSGE Foundation Winter 2026 NFC story coin"><p class="tap-caption">↑ Tap your phone on the coin</p>`}</div><section class="intro-sheet">${welcome?`<img class="small-coin" src="${A}coin-winter.png" alt="Winter 2026 coin">`:''}<p class="intro-eyebrow">${welcome?'SEASONAL GIVING':stories?'HOW IT WORKS':'YOUR STORY COIN'}</p><h1 id="intro-title">${title}</h1>${welcome?'':`<p class="intro-description">${subtitle}</p>`}<div class="intro-actions">${dots(index)}${index<2?`<a class="button orange" href="#${welcome?'stories':'coin'}">Next</a>`:'<button class="button orange" id="see-projects">See projects</button>'}</div></section></main>`;
+  const subtitle = stories?'Short stories and voice notes from the families arrive by email. No app, no account needed.':'We’ll provide a free NFC coin keychain. Tap it with your phone to open your project’s stories.';
+  return `<main id="main" tabindex="-1" class="onboarding ${route}" aria-labelledby="intro-title"><div class="intro-visual">${welcome?`<img class="welcome-photo" src="${A}welcome-hero.png" alt="Hands gently holding a pink heart">`:stories?storyCard():`<img class="story-coin-hero" src="${A}coin-hero.png" alt="CFSGE Foundation Winter 2026 NFC story coin with a keychain loop">`}</div><section class="intro-sheet">${welcome?`<img class="small-coin" src="${A}coin-winter.png" alt="Winter 2026 coin">`:''}<p class="intro-eyebrow">${welcome?'SEASONAL GIVING':stories?'HOW IT WORKS':'YOUR STORY COIN'}</p><h1 id="intro-title">${title}</h1>${welcome?'':`<p class="intro-description">${subtitle}</p>`}<div class="intro-actions">${dots(index)}${index<2?`<a class="button orange" href="#${welcome?'stories':'coin'}">Next</a>`:'<button class="button orange" id="see-projects">See projects</button>'}</div></section></main>`;
 }
 
-const titles={home:'CFSGE Foundation · Seasonal Giving',connect:'Continue to Seasonal Giving · CFSGE',welcome:'Welcome · Seasonal Giving',stories:'Hear what your gift did · Seasonal Giving',coin:'Your story coin · Seasonal Giving'};
+const titles={home:'CFSGE Foundation · Seasonal Giving',connect:'Continue to Seasonal Giving · CFSGE',welcome:'Welcome · Seasonal Giving',stories:'Hear what your gift did · Seasonal Giving',coin:'Your story coin · Seasonal Giving',projects:'Projects · Seasonal Giving',project:'Winter gifts for 120 families · Seasonal Giving'};
 function render() {
   const requested=location.hash.slice(1)||'home';
   if (['about','campaigns','contact'].includes(requested)) {
@@ -49,13 +49,15 @@ function render() {
     requestAnimationFrame(()=>document.getElementById(requested)?.scrollIntoView());
     return;
   }
-  const route=Object.hasOwn(titles,requested)?requested:'home';
+  const [routeKey, routeOption] = requested.split('/');
+  const route=Object.hasOwn(titles,routeKey)?routeKey:'home';
   document.body.className=['welcome','stories','coin'].includes(route)?'intro-view':`${route}-view`;
-  app.innerHTML=route==='home'?homepage():route==='connect'?connect():onboarding(route);
-  document.title=titles[route];
+  app.innerHTML=route==='home'?homepage():route==='connect'?connect():route==='projects'?projectsPage(routeOption):route==='project'?projectDetailPage():onboarding(route);
+  initProjectInteractions();
+  document.title=route==='projects'?`${projectSeasons.includes(routeOption) ? routeOption[0].toUpperCase()+routeOption.slice(1) : 'Winter'} projects · Seasonal Giving`:titles[route];
   window.scrollTo(0,0);
   document.querySelector('#main')?.focus({preventScroll:true});
-  document.querySelector('#see-projects')?.addEventListener('click',()=>document.querySelector('#preview-end').showModal());
+  document.querySelector('#see-projects')?.addEventListener('click',()=>{location.hash='projects/winter';});
   document.querySelector('#text-size')?.addEventListener('click',e=>{const active=document.documentElement.classList.toggle('large-text');e.currentTarget.setAttribute('aria-pressed',String(active));});
   document.querySelector('#site-search')?.addEventListener('submit',e=>{e.preventDefault();location.hash='campaigns';});
   const intro=document.querySelector('.onboarding');

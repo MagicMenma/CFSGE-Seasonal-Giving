@@ -1,0 +1,106 @@
+/* Selected B–F screens; the shell reserves space for the fixed bottom navigation. */
+.projects-view,.project-view{background:#f3eee6;font-family:'Plus Jakarta Sans',Arial,sans-serif;color:#172a3a}
+.mobile-app{--app-orange:#b9521a;--app-ink:#172a3a;width:390px;max-width:100%;height:100vh;height:100dvh;margin:auto;display:flex;flex-direction:column;background:linear-gradient(#f6e7cf 0%,#fbf5eb 45%,#fffdfa 100%);overflow:hidden}
+.app-scroll{flex:1;min-height:0;overflow-y:auto;overscroll-behavior-y:contain;scrollbar-width:none}
+.app-scroll::-webkit-scrollbar{display:none}
+.bottom-navigation{height:calc(88px + env(safe-area-inset-bottom,0px));flex-shrink:0;display:grid;grid-template-columns:1fr 1fr;background:#fff;border-top:1px solid #f1ede6;padding-top:13px;padding-bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:3}
+.bottom-navigation>a,.bottom-navigation>button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;border:0;background:none;color:#b2aa9b;text-decoration:none;font:400 13px/20px 'Plus Jakarta Sans',sans-serif;cursor:pointer}
+.bottom-navigation>[aria-current]{color:var(--app-ink);font-weight:700}
+.bottom-navigation svg{flex-shrink:0}
+.gift-promotion{height:90px;background:linear-gradient(90deg,#f2e6d300 0%,#fbe5d6d9 38%,#f4c6a6 100%);position:relative;overflow:hidden}
+.gift-promotion>button{position:absolute;inset:0;display:flex;align-items:flex-start;justify-content:flex-end;border:0;background:none;color:#8a3b10;padding:0;cursor:pointer;text-align:right}
+.gift-promotion>button>span{display:flex;flex-direction:column;gap:4px;padding-top:22px;margin-right:84px;z-index:1}
+.gift-promotion strong{font-size:14px;line-height:20px;font-weight:600}
+.gift-promotion small{font-size:11px;line-height:17px;color:#172a3a}
+.gift-promotion img{position:absolute;width:112px;height:112px;right:-40px;top:-14px;clip-path:circle(49%)}
+.projects-content{padding:30px 32px 24px}
+.projects-content>h1{font-size:28px;line-height:34px;font-weight:600;letter-spacing:-.7px;margin:0 0 30.5px}
+.season-selector{height:48px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:4px;background:#f2e6d3;border-radius:28px;position:relative;margin-bottom:8.5px;isolation:isolate}
+.season-highlight{position:absolute;left:4px;top:4px;width:calc((100% - 8px)/4);height:40px;background:#172a3a;border-radius:24px;transform:translateX(calc(var(--season-index)*100%));z-index:-1;transition:transform .25s ease}
+.season-selector a{display:flex;align-items:center;justify-content:center;color:#3b4651;text-decoration:none;font-size:14px;font-weight:600;line-height:22px;border-radius:24px}
+.season-selector a[aria-current]{color:#fff}
+.project-list{display:flex;flex-direction:column;gap:16px;align-items:center}
+.project-card{width:325px;max-width:100%;overflow:hidden;border-radius:24px;background:#fff;box-shadow:0 5px 16px #453a2b14;transition:transform .2s ease,box-shadow .2s ease}
+.project-card:hover{box-shadow:0 9px 22px #453a2b20}
+.project-photo-link{display:block;overflow:hidden}
+.project-photo{width:100%;height:180px;object-fit:cover;transition:transform .4s ease}
+.project-photo-link:hover .project-photo{transform:scale(1.025)}
+.project-card-content{padding:14px 16px 12px}
+.project-status{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;line-height:18px;border-radius:20px;min-height:28px;padding:5px 10px;white-space:nowrap}
+.project-status.open{color:#5c270a;background:#fbe5d6}
+.project-status.open i{width:8px;height:8px;display:block;border-radius:50%;background:#b9521a}
+.project-status.upcoming{color:#8c6410;background:#fcf0d2}
+.project-status.finished{color:white;background:#172a3a}
+.project-card h2{font-size:20px;line-height:26px;font-weight:600;letter-spacing:-.6px;margin:8px 0}
+.project-card h2 a{text-decoration:none}
+.compact-progress{display:flex;align-items:center;gap:10px;font-size:13px;line-height:20px}
+.progress-track{height:6px;background:#f0ece4;border-radius:4px;overflow:hidden;flex:1}
+.progress-track>span{display:block;height:100%;border-radius:4px;background:#b9521a;transform-origin:left;animation:progress-reveal .65s ease both}
+.project-card-footer{min-height:48px;margin-top:12px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:13px;color:#77706a;line-height:18px}
+.project-card-footer a{display:inline-flex;align-items:center;gap:8px;flex-shrink:0;font-size:14px;font-weight:600;color:#8a3b10;text-decoration:none;min-height:36px}
+.project-description{font-size:15px;line-height:22px;color:#3b4651;margin:8px 0 0;min-height:44px}
+.project-card:not(.open) .project-card-footer{margin-top:12px}
+.project-hero{height:250px;position:relative}
+.project-hero>img{width:100%;height:250px;object-fit:cover}
+.project-hero-fade{position:absolute;inset:150px 0 0;background:linear-gradient(#f6e7cf00,#f6e7cf)}
+.circle-back{position:absolute;left:20px;top:53px;display:grid;place-items:center;width:44px;height:44px;background:#fff;border:1px solid #e4dccf;border-radius:50%;color:#172a3a;transition:transform .15s}
+.circle-back:active{transform:scale(.94)}
+.hero-status{position:absolute;right:6px;top:61px}
+.detail-heading{position:relative;margin-top:-14px;padding-inline:32px}
+.detail-heading h1{font-size:22px;line-height:28px;font-weight:600;letter-spacing:-.5px;margin:0 0 4px}
+.detail-heading p{font-size:14px;line-height:18px;color:#77706a;margin:0}
+.fundraising-card{margin:14px 24px;background:white;border-radius:22px;padding:16px 18px 14px;box-shadow:0 6px 16px #453a2b12}
+.raised-row{display:flex;align-items:baseline;justify-content:space-between;gap:16px;line-height:1}
+.raised-row>span{font-size:13px;color:#77706a}
+.raised-row strong{font-size:40px;line-height:48px;font-weight:700;color:#b9521a}
+.fundraising-card>.progress-track{margin:4px 0 16px;height:8px}
+.fundraising-footer{display:flex;align-items:center;justify-content:space-between;gap:8px;height:28px}
+.supporters{display:flex;align-items:center}
+.supporters>span{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;border:2px solid white;background:#fbe5d6;font-size:12px;color:#5c270a;margin-left:-5px}
+.supporters>span:first-child{margin-left:0}
+.supporters>span:nth-child(2n){background:#f2e6d3}
+.supporters>span:nth-child(3){background:#e7f0f5}
+.supporters strong{font-size:20px;margin-left:10px;font-weight:600}
+.days-left{display:flex;align-items:center;gap:6px;font-size:13px;color:#77706a;white-space:nowrap}
+.detail-donate{padding:0 32px}
+.detail-donate>.button{width:100%;height:52px;background:#b9521a;font-family:inherit;font-size:16px}
+.family-stories{padding:32px 24px 0}
+.family-stories>h2,.neighbours-section>h2{font-size:24px;line-height:30px;font-weight:600;letter-spacing:-.8px;margin:0 0 20px}
+.featured-story{width:318px;max-width:100%;margin:auto}
+.featured-story>img{width:100%;height:160px;object-fit:cover;border-radius:20px}
+.featured-story-copy{position:relative;margin:-42px 16px 0;padding:16px;background:#fff;border-radius:16px;box-shadow:0 8px 20px #453a2b12}
+.featured-story-copy h3{font-size:16px;line-height:20px;font-weight:700;margin:0 0 8px;letter-spacing:-.5px}
+.featured-story-copy blockquote{border-left:3px solid #b9521a;font-size:13px;line-height:18px;font-style:italic;margin:0;padding-left:9px}
+.featured-story-copy>p{font-size:12.5px;line-height:18px;margin:10px 0 0;color:#3b4651}
+.featured-story-copy>.featured-attribution{font-size:11px;line-height:14px;color:#9a9183;margin-top:6px;padding-left:12px}
+.text-action{display:inline-flex;align-items:center;gap:8px;padding:12px 0 0;border:0;background:none;color:#8a3b10;font:600 14px/20px 'Plus Jakarta Sans',sans-serif;min-height:44px;margin-top:12px}
+.neighbours-section{padding:32px 24px}
+.neighbours-section>h2{margin-bottom:10px}
+.community-notes{display:flex;flex-direction:column;gap:12px}
+.community-note{display:flex;align-items:flex-start;gap:12px;padding:12px 14px 6px;background:white;border:1px solid #e6d6bf;border-radius:16px;box-shadow:0 4px 10px #453a2b0d;color:#172a3a}
+.note-avatar{flex-shrink:0;display:grid;place-items:center;background:#b9521a;color:#fff;border-radius:50%;width:30px;height:30px;font-size:12px;font-weight:600}
+.note-avatar.anonymous{background:#9a9183}
+.community-note blockquote{font-size:13px;line-height:18px;font-style:italic;margin:0}
+.community-note>div>span{font-size:11.5px;line-height:14px;color:#9a9183}
+.notes-link{background:none;border:0;padding:16px 0 0;font:600 13px/18px 'Plus Jakarta Sans',sans-serif;color:#172a3a;min-height:36px}
+.dialog-project-photo{width:100%;max-height:230px;object-fit:cover;border-radius:12px;margin:8px 0 20px}
+.dialog-body>p{margin-top:16px}
+.dialog-body>.community-note{margin-bottom:12px}
+.dialog-preview-note{color:#77706a;font-size:14px}
+.dialog-coin{width:112px;height:112px;clip-path:circle(49%);margin:0 auto 20px}
+.dialog-body blockquote{border-left:3px solid #b9521a;margin:16px 0;padding-left:14px;font-style:italic}
+.dialog-close{margin-top:20px!important}
+.story-coin-hero{width:390px;max-width:none;height:844px;position:absolute;top:0;left:50%;transform:translateX(-50%)}
+.stories .story-card{top:26px}
+.coin .intro-visual{background:#dbeaf1}
+.route-enter{animation:content-enter .22s ease both}
+.season-highlight{animation:season-slide .25s ease both}
+.intro-sheet>h1,.intro-sheet>.intro-description{animation:content-enter .25s ease both}
+.intro-actions>.button:active,.detail-donate>.button:active{transform:scale(.98)}
+@keyframes content-enter{from{opacity:.2;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+@keyframes progress-reveal{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes season-slide{from{transform:translateX(calc(var(--previous-season-index,0)*100%))}to{transform:translateX(calc(var(--season-index)*100%))}}
+@media(max-width:600px){.mobile-app{width:100%}}
+@media(min-width:650px){.mobile-app{box-shadow:0 0 45px #3d34251a}}
+@media(max-width:350px){.projects-content{padding-inline:22px}.project-card h2{font-size:18px;line-height:25px}.project-card-footer{gap:8px}.project-card-footer a{font-size:12px;gap:4px}.detail-heading{padding-inline:24px}.detail-heading h1{font-size:20px}.family-stories,.neighbours-section{padding-inline:18px}.fundraising-card{margin-inline:18px;padding-inline:14px}.supporters>span{width:24px;height:24px;font-size:11px}.supporters strong{font-size:18px;margin-left:6px}.days-left{font-size:11px;gap:3px}.featured-story-copy{margin-inline:12px;padding:14px}.story-coin-hero{width:100%;height:auto}}
+@media(prefers-reduced-motion:reduce){.route-enter,.intro-sheet>h1,.intro-sheet>.intro-description,.progress-track>span,.season-highlight{animation:none}.project-photo,.project-card,.season-highlight,.circle-back{transition:none}}

@@ -21,3 +21,17 @@ The original typography is preserved: Lato/Merriweather for CFSGE website pages,
 The three mobile onboarding frames preserve their original 390 × 844 composition at that size. Wider screens show the mobile experience in a centered preview; narrower screens adapt their text and widths without horizontal scrolling. Short displays may scroll vertically to keep text and actions readable.
 
 The QR area is intentionally blank, matching the requested first-stage design. No payment, email, NFC write, voice playback or account integrations are included.
+
+
+## Selected screen update — 2026-11-28
+
+Updated A1–A3 onboarding and implemented B–E seasonal lists plus F project detail from the selected high-fi prototype 2 frames.
+
+- Winter: 1638:11008
+- Spring: 1638:11530
+- Summer: 1638:11020
+- Fall: 1638:11028
+- Project detail: 1732:11365
+- New coin artwork: 1732:11254 (graphic artwork only, without UI text or buttons)
+
+Season cards and detail content are semantic HTML. Photos are local Figma assets resized for web delivery. The selected winter detail is complete; cards for other projects show their own preview dialogs instead of inventing unavailable project detail content.
