@@ -104,3 +104,8 @@
 @media(min-width:650px){.mobile-app{box-shadow:0 0 45px #3d34251a}}
 @media(max-width:350px){.projects-content{padding-inline:22px}.project-card h2{font-size:18px;line-height:25px}.project-card-footer{gap:8px}.project-card-footer a{font-size:12px;gap:4px}.detail-heading{padding-inline:24px}.detail-heading h1{font-size:20px}.family-stories,.neighbours-section{padding-inline:18px}.fundraising-card{margin-inline:18px;padding-inline:14px}.supporters>span{width:24px;height:24px;font-size:11px}.supporters strong{font-size:18px;margin-left:6px}.days-left{font-size:11px;gap:3px}.featured-story-copy{margin-inline:12px;padding:14px}.story-coin-hero{width:100%;height:auto}}
 @media(prefers-reduced-motion:reduce){.route-enter,.intro-sheet>h1,.intro-sheet>.intro-description,.progress-track>span,.season-highlight{animation:none}.project-photo,.project-card,.season-highlight,.circle-back{transition:none}}
+
+/* Figma E · Project header controls. */
+.project-hero .circle-back { top: 20px; }
+.project-hero .hero-status { top: 28px; }
+

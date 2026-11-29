@@ -85,3 +85,31 @@
 @media(max-width:350px){.amount-form{padding-inline:24px}.amount-form h2{font-size:17px}.donation-project-summary{margin-inline:18px;gap:10px}.donation-project-summary h2{font-size:13px}.donation-project-summary p{font-size:11px}.thank-you-screen{padding-inline:12px}.honour-setting{margin-inline:18px;gap:8px}.honour-setting label{font-size:12px}.thank-actions{padding-inline:8px}.thank-actions>p{white-space:normal}.thank-letter h1{font-size:24px}.thank-actions>.gift-outline{font-size:14px}}
 @media(max-height:700px){.amount-screen{padding-bottom:max(24px,env(safe-area-inset-bottom,0px))}.amount-bottom{padding-top:24px}.handoff-screen{padding-top:clamp(100px,28vh,200px)}.checkout-content{padding-bottom:32px}.checkout-complete{margin-top:32px}}
 @media(prefers-reduced-motion:reduce){.handoff-spinner,.thank-badge{animation:none}.amount-option span,.honour-setting input,.honour-setting input:before,.share-options button>span{transition:none}}
+
+/* Figma layout alignment: latest G, H, J and K positions. */
+.donation-header { height: 79px; padding-top: 32px; }
+.donation-back { top: 20px; }
+@media (min-height: 701px) { .amount-screen { padding-bottom: 113px; } }
+.checkout-content { padding-top: 22px; }
+.checkout-designation { margin-bottom: 26px; }
+.checkout-complete { margin-top: 43px; }
+.thank-you-screen { position: relative; }
+.thank-envelope, .envelope-art { height: 463px; }
+.thank-badge { top: 32px; }
+.thank-letter { top: 215px; }
+.honour-setting { margin-top: 15px; }
+.share-options {
+  position: absolute;
+  top: 436px;
+  left: 0;
+  width: 100%;
+  margin-top: 0;
+}
+.share-options small { display: none; }
+.share-feedback { position: absolute; top: 505px; left: 20px; right: 20px; }
+.thank-actions { margin-top: 127px; gap: 15px; }
+.thank-actions > .gift-outline { order: 0; }
+.thank-actions > .orange { order: 1; }
+.thank-actions > p { display: none; }
+.thank-demo-label { order: 2; }
+
