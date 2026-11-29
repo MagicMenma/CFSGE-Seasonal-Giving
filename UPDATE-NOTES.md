@@ -50,3 +50,6 @@
 
 - Entering T enables summer mode for the current tab, retained on refresh: Winter/Games/Spring completed at 100%, Summer open at 0%, Fall opens Sep 30. Navigation uses Q2. T Finished resets winter mode and returns to S1. Verified all season tabs, reload persistence and reset.
 
+
+- Added U1 confirmation overlay on Q2 summer favourite button, with cancel and local prototype linking. Added S3 (#summer-story) with three summer photos and stories; audio slots intentionally empty. Summer notes kept separate from winter notes. Verified modal actions, badges, S3 links, images, notes and mobile layout.
+
