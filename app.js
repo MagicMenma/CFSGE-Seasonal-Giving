@@ -40,11 +40,12 @@ function onboarding(route) {
   return `<main id="main" tabindex="-1" class="onboarding ${route}" aria-labelledby="intro-title"><div class="intro-visual">${welcome?`<img class="welcome-photo" src="${A}welcome-hero.png" alt="Hands gently holding a pink heart">`:stories?storyCard():`<img class="story-coin-hero" src="${A}coin-hero.png" alt="CFSGE Foundation Winter 2026 NFC story coin with a keychain loop">`}</div><section class="intro-sheet">${welcome?`<img class="small-coin" src="${A}coin-winter.png" alt="Winter 2026 coin">`:''}<p class="intro-eyebrow">${welcome?'SEASONAL GIVING':stories?'HOW IT WORKS':'YOUR STORY COIN'}</p><h1 id="intro-title">${title}</h1>${welcome?'':`<p class="intro-description">${subtitle}</p>`}<div class="intro-actions">${dots(index)}${index<2?`<a class="button orange" href="#${welcome?'stories':'coin'}">Next</a>`:'<button class="button orange" id="see-projects">See projects</button>'}</div></section></main>`;
 }
 
-const titles={nfc:"Season of Sharing Winter 2026 · CFSGE","summer-story":"Summer stories · CFSGE",completed:"Project completed · CFSGE",community:"Community stories · CFSGE","community-notes":"Why neighbours gave · CFSGE",impact:"Stories from families · CFSGE",home:'CFSGE Foundation · Seasonal Giving',connect:'Continue to Seasonal Giving · CFSGE',welcome:'Welcome · Seasonal Giving',stories:'Hear what your gift did · Seasonal Giving',coin:'Your story coin · Seasonal Giving',projects:'Projects · Seasonal Giving',project:'Winter gifts for 120 families · Seasonal Giving',donation:'Choose amount · Seasonal Giving',handoff:'Going to CanadaHelps · Preview',checkout:'CanadaHelps payment · Preview', 'thank-you':'Thank you · Seasonal Giving',gift:'Choose your free NFC coin gift', 'coin-help':'How the coin works · CFSGE',delivery:'Get your gift · CFSGE','pickup-confirmed':'Pickup confirmed · CFSGE','coin-delivery':'Coin on its way · CFSGE'};
+const titles={nfc2:"Summer Camp Summer 2027 · CFSGE",nfc:"Season of Sharing Winter 2026 · CFSGE","summer-story":"Summer stories · CFSGE",completed:"Project completed · CFSGE",community:"Community stories · CFSGE","community-notes":"Why neighbours gave · CFSGE",impact:"Stories from families · CFSGE",home:'CFSGE Foundation · Seasonal Giving',connect:'Continue to Seasonal Giving · CFSGE',welcome:'Welcome · Seasonal Giving',stories:'Hear what your gift did · Seasonal Giving',coin:'Your story coin · Seasonal Giving',projects:'Projects · Seasonal Giving',project:'Winter gifts for 120 families · Seasonal Giving',donation:'Choose amount · Seasonal Giving',handoff:'Going to CanadaHelps · Preview',checkout:'CanadaHelps payment · Preview', 'thank-you':'Thank you · Seasonal Giving',gift:'Choose your free NFC coin gift', 'coin-help':'How the coin works · CFSGE',delivery:'Get your gift · CFSGE','pickup-confirmed':'Pickup confirmed · CFSGE','coin-delivery':'Coin on its way · CFSGE'};
 function render() {
   clearTimeout(donationTransitionTimer);
   cleanupStories();
-  const requested=location.hash.slice(1)||'home';
+  const rawRoute=location.hash.slice(1).trim();
+  const requested=/^(nfc|nfc-new-user)$/i.test(rawRoute)?'nfc':(rawRoute||'home');
   if (['about','campaigns','contact'].includes(requested)) {
     if (!document.querySelector('.site-header')) app.innerHTML=homepage();
     document.body.className='home-view';
@@ -55,7 +56,7 @@ function render() {
   if(routeKey==='summer-story'||routeKey==='completed'||(routeKey==='community'&&routeOption==='completed'))setGivingSeasonMode('summer');
   const route=Object.hasOwn(titles,routeKey)?routeKey:'home';
   document.body.className=['welcome','stories','coin'].includes(route)?'intro-view':`${route}-view`;
-  app.innerHTML=route==='nfc'?nfcNewUserPage():route==='home'?homepage():route==='connect'?connect():route==='projects'?projectsPage(routeOption):route==='project'?projectDetailPage():donationRoutes.includes(route)?donationPage(route,routeOption):giftRoutes.includes(route)?giftRoutePage(route,routeOption):fulfillmentRoutes.includes(route)?fulfillmentPage(route,routeOption):route==='community'?(givingSeasonMode==='summer'?completedCommunityPage():communityPage()):route==='summer-story'?summerProjectPage(routeOption==='notes'):route==='completed'?completedProjectPage():route==='community-notes'?storyDetailPage(true):route==='impact'?storyDetailPage(false):onboarding(route);
+  app.innerHTML=route==='nfc2'?nfcSummerUserPage():route==='nfc'?nfcNewUserPage():route==='home'?homepage():route==='connect'?connect():route==='projects'?projectsPage(routeOption):route==='project'?projectDetailPage():donationRoutes.includes(route)?donationPage(route,routeOption):giftRoutes.includes(route)?giftRoutePage(route,routeOption):fulfillmentRoutes.includes(route)?fulfillmentPage(route,routeOption):route==='community'?(givingSeasonMode==='summer'?completedCommunityPage():communityPage()):route==='summer-story'?summerProjectPage(routeOption==='notes'):route==='completed'?completedProjectPage():route==='community-notes'?storyDetailPage(true):route==='impact'?storyDetailPage(false):onboarding(route);
   initProjectInteractions();
   initStoriesInteractions(route,routeOption);
   initSummerInteractions();
@@ -79,3 +80,6 @@ function nfcNewUserPage(){return '<div class="nfc-entry-app"><main id="main" tab
 
 
 
+
+
+function nfcSummerUserPage(){return nfcNewUserPage().replace('class="nfc-entry-app"','class="nfc-entry-app nfc-summer-entry"').replace('assets/nfc-entry-coin.png','assets/nfc-entry-summer.png').replace('Winter 2026 collection coin with winter clothing illustrations','Summer 2027 collection coin with camping illustrations').replace('<p class="nfc-entry-collection">From the coin collection #8</p>','').replace('“Season of Sharing<br>Winter 2026”','“Summer Camp<br>Summer 2027”').replace('href="#impact/winter"','href="#summer-story"');}

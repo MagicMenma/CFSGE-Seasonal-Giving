@@ -89,7 +89,7 @@ function openProjectDialog(type, key) {
   dialog.showModal();
 }
 function initProjectInteractions() {
-  document.querySelector('[data-donate]')?.addEventListener('click',()=>{location.hash='donation';});
+  document.querySelector('[data-donate]')?.addEventListener('click',()=>{donationBackRoute=location.hash;donationProject=location.hash.startsWith('#summer-story')?'summer':'winter';location.hash=donationProject==='summer'?'donation/summer':'donation';});
   document.querySelectorAll('[data-preview]').forEach(button => button.addEventListener('click', () => { if(button.dataset.preview==='gift'){giftBackRoute=location.hash;const fromProjects=location.hash.startsWith('#projects/');giftHelpReturn=fromProjects?('#projects/'+(givingSeasonMode==='summer'?'summer':'winter')):'#gift';giftHelpBack=location.hash;giftHelpAction=fromProjects?'Got it!':'Continue';location.hash='coin-help/1';}else openProjectDialog(button.dataset.preview); }));
   document.querySelectorAll('[data-project-preview]').forEach(link => link.addEventListener('click', event => { event.preventDefault(); openProjectDialog('project', link.dataset.projectPreview); }));
   const dialog = document.querySelector('#preview-end');

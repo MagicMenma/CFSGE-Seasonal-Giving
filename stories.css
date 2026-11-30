@@ -60,3 +60,5 @@
 
 .summer-story-app button.hero-saved{cursor:pointer}
 
+
+.fundraising-card .story-donate-button{display:flex;align-items:center;justify-content:center;width:calc(100% + 20px);margin:14px -10px -2px;min-height:52px;border-radius:999px;background:#b9521a;color:#fff;font:600 15px/22px "Plus Jakarta Sans",Arial,sans-serif;padding:12px 16px}
