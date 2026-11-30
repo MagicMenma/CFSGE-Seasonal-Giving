@@ -17,7 +17,7 @@ storyAudio.preload='metadata';
 let storyAudioContext, storyAnalyser, storyAudioData, storyWaveFrame, storyPlayRequest=0;
 const storyAudioDurations=new Map();
 const storyMetadataLoads=new Set();
-function storyAudioFile(index){return location.hash.startsWith('#summer-story')?'assets/Summer0'+(index+1)+'.mp3':'assets/Winter01.mp3';}
+function storyAudioFile(index){return location.hash.startsWith('#summer-story')?'assets/Summer0'+(index+1)+'.mp3':'assets/Winter0'+(index+1)+'.mp3';}
 function currentAudioStories(){return location.hash.startsWith('#summer-story')?summerStories:impactStories;}
 function storyDuration(index=0){const file=storyAudioFile(index);return storyAudio.src.endsWith('/'+file)&&Number.isFinite(storyAudio.duration)?storyAudio.duration:(storyAudioDurations.get(file)||0);}
 function loadStoryDurations(){for(let index=0;index<3;index++){const file=storyAudioFile(index);if(storyMetadataLoads.has(file))continue;storyMetadataLoads.add(file);const audio=new Audio();audio.preload='metadata';audio.addEventListener('loadedmetadata',()=>{if(Number.isFinite(audio.duration))storyAudioDurations.set(file,audio.duration);updateStoryPlayback();audio.removeAttribute('src');audio.load();},{once:true});audio.src=file;}}
@@ -267,6 +267,7 @@ const summerFullStories=[
 function initSummerInteractions(){
  document.querySelectorAll('[data-read-summer]').forEach(button=>button.addEventListener('click',()=>{const story=summerStories[Number(button.dataset.readSummer)],dialog=document.querySelector('#preview-end');dialog.innerHTML='<h2 id="end-heading">'+story.title+'</h2><img class="dialog-project-photo" src="assets/'+story.image+'" alt="'+story.alt+'"><blockquote>“'+story.quote+'”</blockquote><p>'+escapeStory(summerFullStories[Number(button.dataset.readSummer)])+'</p><form method="dialog"><button class="button orange">Close</button></form>';dialog.showModal();}));
 }
+
 
 
 
