@@ -54,3 +54,20 @@
 
 /* Welcome action aligned with the latest Figma layout. */
 .welcome .intro-actions { gap: 20px; }
+
+.nfc-new-user-view{background:#f3eee6;color:#172a3a;font-family:'Plus Jakarta Sans',Arial,sans-serif}
+.nfc-entry-app{width:402px;max-width:100%;height:100vh;height:100dvh;margin:0 auto;display:flex;flex-direction:column;background:#fffdfa;overflow:hidden}
+.nfc-entry-scroll{flex:1;min-height:0;overflow-y:auto;background:#b2d6df;scrollbar-width:none;display:flex;flex-direction:column}
+.nfc-entry-coin{display:block;width:100%;height:auto;aspect-ratio:402/340;object-fit:cover;flex-shrink:0}
+.nfc-entry-sheet{position:relative;flex:1;min-height:330px;margin-top:-32px;padding:60px 24px 36px;background:#fffdfa;border-radius:32px 32px 0 0;text-align:center;box-sizing:border-box}
+.nfc-entry-logo{position:absolute;width:78px;height:78px;object-fit:contain;left:50%;top:-39px;transform:translateX(-50%)}
+.nfc-entry-detected{margin:0;color:#a44616;font-size:13px;line-height:18px;font-weight:700;letter-spacing:1px;text-transform:uppercase}
+.nfc-entry-collection{margin:50px 0 12px;color:#667778;font-size:13px;line-height:18px;letter-spacing:1.2px;text-transform:uppercase}
+.nfc-entry-sheet h1{font-family:inherit;font-size:28px;line-height:36px;font-weight:600;letter-spacing:-1px;margin:0;color:#172a3a}
+.nfc-entry-footer{flex-shrink:0;background:#fffdfa;padding:16px 32px calc(24px + env(safe-area-inset-bottom,0px));z-index:2}
+.nfc-entry-footer .button{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;padding:12px 18px;box-sizing:border-box;background:#b9521a;color:#fff;border-radius:999px;font-size:16px;line-height:24px;font-weight:600;text-decoration:none}
+@media(max-width:600px){.nfc-entry-app{width:100%}}
+@media(max-height:650px){.nfc-entry-coin{max-height:260px;object-fit:cover}.nfc-entry-sheet{min-height:260px}.nfc-entry-collection{margin-top:30px}.nfc-entry-footer{padding-top:12px;padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))}}
+
+.qr-placeholder{overflow:hidden;background:#fff}.qr-placeholder img{display:block;width:100%;height:100%;object-fit:contain}
+
