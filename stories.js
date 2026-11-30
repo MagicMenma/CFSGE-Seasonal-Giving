@@ -127,7 +127,7 @@ function initStoriesInteractions(route,option) {
   }));
   document.querySelectorAll('[data-read-impact]').forEach(button=>button.addEventListener('click',()=>{
     const story=impactStories[Number(button.dataset.readImpact)],dialog=document.querySelector('#preview-end');
-    dialog.innerHTML=`<h2 id="end-heading">${story.title}</h2><img class="dialog-project-photo" src="assets/${story.image}" alt="${story.alt}"><blockquote>“${story.quote}”</blockquote><p>— In a child’s words</p><p>${story.description}</p><form method="dialog"><button class="button orange">Close</button></form>`;dialog.showModal();
+    dialog.innerHTML=`<h2 id="end-heading">${story.title}</h2><img class="dialog-project-photo" src="assets/${story.image}" alt="${story.alt}"><blockquote>“${story.quote}”</blockquote><p>— In a child’s words</p>${winterFullStories[Number(button.dataset.readImpact)].map(text=>`<p>${escapeStory(text)}</p>`).join('')}<form method="dialog"><button class="button orange">Close</button></form>`;dialog.showModal();
   }));
   document.querySelector('[data-summer-notes]')?.addEventListener('click',()=>{location.hash='summer-story/notes';});
   document.querySelector('[data-winter-mode]')?.addEventListener('click',()=>{setGivingSeasonMode('winter');location.hash='impact/winter';});
@@ -275,3 +275,17 @@ function initSummerInteractions(){
 
 
 
+
+const winterFullStories=[
+  [
+    "A child’s old coat had become too small, but replacing winter clothing was another expense their caregiver had to plan around. A donated coat offered a comfortable fit and room to move. The child tested it with both arms in the air, already imagining wearing it outside. Support eased the cost for the household while meeting the child’s immediate need. On the next cold morning, getting dressed could be comfortable again, with sleeves that reached where they should.",
+    "Community gifts of winter clothing help children stay warm and take part comfortably in everyday life."
+  ],
+  [
+    "Winter warmth depends on more than a coat. Hats, mittens and scarves donated by community supporters helped this family cover the smaller essentials, too. The child delighted in matching the colours and finding a safe place to keep everything. Their caregiver had fewer seasonal items to buy, and the child could head outside prepared. The care people had put into making and gathering those pieces reached a family in the form of something useful every cold day."
+  ],
+  [
+    "When a family is stretching every dollar, a coat that fits and keeps a child warm is the priority. Favourite colours don’t always get a say. A selection of donated coats gave this child a chance to choose. They tried on the purple one, discovered every pocket and then went and picked out a matching hat and gloves. They kept it on for the trip home. An essential need was met in a way that left them feeling listened to, with something they were proud to wear.",
+    "A donated coat can give a child warmth, comfort and the meaningful experience of having their preference matter."
+  ]
+];
