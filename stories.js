@@ -173,6 +173,8 @@ const summerStories=[
 ];
 function summerProjectPage(notes=false){
   let page=storyDetailPage(notes);
+  page=page.replace('<span class="story-save hero-saved" aria-label="Saved to NFC coin">'+storyStar(true,true)+'</span>', '<button type="button" class="story-save hero-saved" data-save-story="summer" aria-label="'+(linkedNfcProject==='summer'?'Saved to NFC coin':'Link summer project to your NFC coin')+'" aria-pressed="'+(linkedNfcProject==='summer')+'">'+storyStar(linkedNfcProject==='summer',linkedNfcProject==='summer')+'</button>');
+
   page=page.replace('class="mobile-app detail-app stories-app"','class="mobile-app detail-app stories-app summer-story-app"')
     .replace('assets/project-winter.png','assets/project-summer.png').replace(projectData.winter.alt,projectData.summer.alt)
     .replace(projectData.winter.title,projectData.summer.title).replace(projectData.winter.description,'Camp, swimming and summer activities for local kids.')
