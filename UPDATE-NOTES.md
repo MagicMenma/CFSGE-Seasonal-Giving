@@ -59,3 +59,6 @@
 
 - Simplified NFC states: unsupported browser shows yellow warning and disabled write button; Apple devices attempt clipboard copy on click and show NFC Tools instructions with retry/manual fallback. Android waiting shows local guide-tap.png and focused instructions plus Cancel. Confirmed clipboard outcomes, mock NFC success/errors/retry/cancel, and mobile visuals.
 
+
+- S3 audio enabled: Summer01.mp3 / The first float, Summer02.mp3 / A skill to share, Summer03.mp3 / A summer worth drawing. Each player uses its own real duration, seeking and audio-driven waveform; playback remains exclusive. Summer and winter playback tests passed.
+
