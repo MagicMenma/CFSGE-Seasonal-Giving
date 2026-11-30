@@ -54,3 +54,6 @@
 
 #preview-end.nfc-project-dialog[data-nfc-state='success'] [data-cancel-nfc]{display:block;width:100%;min-height:44px;margin-top:20px;padding:12px 20px;border:0;border-radius:999px;background:#b9521a;color:#fff;font:600 15px/20px 'Plus Jakarta Sans',Arial,sans-serif;cursor:pointer}#preview-end.nfc-project-dialog[data-nfc-state='success'] [data-cancel-nfc]:hover{background:#a44616}#preview-end.nfc-project-dialog[data-nfc-state='success'] [data-cancel-nfc]:focus-visible{outline:2px solid #172a3a;outline-offset:3px}
 
+
+.impact-audio [data-story-play]{display:inline-flex;align-items:center;justify-content:center;padding:0;line-height:1;appearance:none;-webkit-appearance:none}.impact-audio [data-story-play] svg{display:block;flex-shrink:0}.summer-story-view{background:#f3eee6;color:#172a3a;font-family:'Plus Jakarta Sans',Arial,sans-serif}
+

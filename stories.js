@@ -64,8 +64,9 @@ function communityPage() {
 function storyNotesMarkup() {
   return currentProjectNotes().map(note=>`<article class="donor-note"><span class="donor-avatar" aria-hidden="true">${note.name==='Anonymous'?'?':escapeStory(note.name[0])}</span><div><blockquote>“${escapeStory(note.text)}”</blockquote><p>${escapeStory(note.name)}</p></div></article>`).join('');
 }
+function storyPlaybackIcon(playing=false){return playing?'<svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><rect x="4" y="3" width="2" height="10" rx=".7"/><rect x="10" y="3" width="2" height="10" rx=".7"/></svg>':'<svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M5 2.8 13 8l-8 5.2Z"/></svg>';}
 function impactStoryMarkup(story,index) {
-  return `<article class="impact-entry"><div class="impact-date">${story.date}${index===0?'<span>New update</span>':''}</div><img class="impact-photo" src="assets/${story.image}" alt="${story.alt}"><div class="impact-copy" data-impact-card="${index}"><h3>${story.title}</h3><blockquote>“${story.quote}”</blockquote><p class="impact-attribution">— In a child’s words</p><p class="impact-description">${story.description}</p><div class="impact-audio"><button type="button" data-story-play="${index}" aria-label="Preview playback: ${story.title}" aria-pressed="false">▶</button><span class="impact-wave" aria-hidden="true">${[9,16,12,21,14,25,17,12,22,16,26,12,19,15,23,12,18,9,15,7].map((h,i)=>`<i style="height:${h}px;--wave-duration:${430+(i*137)%520}ms;--wave-delay:-${i*97}ms"></i>`).join('')}</span><time class="idle-duration">${storyDuration(index)?storyTime(storyDuration(index)):'—:—'}</time></div><div class="impact-seek-row" hidden><input type="range" min="0" max="30" step="0.1" value="0" data-story-seek="${index}" aria-label="Playback position: ${story.title}"><time data-story-time="${index}">0:30</time></div><div class="impact-bottom"><small>Voice note</small><button type="button" data-read-impact="${index}">Read more →</button></div></div></article>`;
+  return `<article class="impact-entry"><div class="impact-date">${story.date}${index===0?'<span>New update</span>':''}</div><img class="impact-photo" src="assets/${story.image}" alt="${story.alt}"><div class="impact-copy" data-impact-card="${index}"><h3>${story.title}</h3><blockquote>“${story.quote}”</blockquote><p class="impact-attribution">— In a child’s words</p><p class="impact-description">${story.description}</p><div class="impact-audio"><button type="button" data-story-play="${index}" aria-label="Preview playback: ${story.title}" aria-pressed="false">${storyPlaybackIcon()}</button><span class="impact-wave" aria-hidden="true">${[9,16,12,21,14,25,17,12,22,16,26,12,19,15,23,12,18,9,15,7].map((h,i)=>`<i style="height:${h}px;--wave-duration:${430+(i*137)%520}ms;--wave-delay:-${i*97}ms"></i>`).join('')}</span><time class="idle-duration">${storyDuration(index)?storyTime(storyDuration(index)):'—:—'}</time></div><div class="impact-seek-row" hidden><input type="range" min="0" max="30" step="0.1" value="0" data-story-seek="${index}" aria-label="Playback position: ${story.title}"><time data-story-time="${index}">0:30</time></div><div class="impact-bottom"><small>Voice note</small><button type="button" data-read-impact="${index}">Read more →</button></div></div></article>`;
 }
 function storyDetailPage(notes=false) {
   const existing=projectDetailPage();
@@ -75,7 +76,7 @@ function storyDetailPage(notes=false) {
 function updateStoryPlayback() {
   document.querySelectorAll('[data-story-play]').forEach(button=>{
     const index=Number(button.dataset.storyPlay), active=storyPlayback.index===index&&storyAudio.src.endsWith('/'+storyAudioFile(index)), playing=active&&storyPlayback.playing;
-    button.textContent=playing?'Ⅱ':'▶';
+    button.innerHTML=storyPlaybackIcon(playing);
     button.setAttribute('aria-pressed',String(playing));
     button.setAttribute('aria-label',`${playing?'Pause':'Preview playback'}: ${currentAudioStories()[index].title}`);
     const card=document.querySelector(`[data-impact-card="${index}"]`);
@@ -266,6 +267,7 @@ const summerFullStories=[
 function initSummerInteractions(){
  document.querySelectorAll('[data-read-summer]').forEach(button=>button.addEventListener('click',()=>{const story=summerStories[Number(button.dataset.readSummer)],dialog=document.querySelector('#preview-end');dialog.innerHTML='<h2 id="end-heading">'+story.title+'</h2><img class="dialog-project-photo" src="assets/'+story.image+'" alt="'+story.alt+'"><blockquote>“'+story.quote+'”</blockquote><p>'+escapeStory(summerFullStories[Number(button.dataset.readSummer)])+'</p><form method="dialog"><button class="button orange">Close</button></form>';dialog.showModal();}));
 }
+
 
 
 
