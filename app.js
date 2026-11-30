@@ -65,7 +65,7 @@ function render() {
   document.title=route==='projects'?`${projectSeasons.includes(routeOption) ? routeOption[0].toUpperCase()+routeOption.slice(1) : 'Winter'} projects · Seasonal Giving`:titles[route];
   window.scrollTo(0,0);
   document.querySelector('#main')?.focus({preventScroll:true});
-  document.querySelector('#see-projects')?.addEventListener('click',()=>{location.hash='projects/winter';});
+  document.querySelector('#see-projects')?.addEventListener('click',()=>{setGivingSeasonMode('winter');location.hash='projects/winter';});
   document.querySelector('#text-size')?.addEventListener('click',e=>{const active=document.documentElement.classList.toggle('large-text');e.currentTarget.setAttribute('aria-pressed',String(active));});
   document.querySelector('#site-search')?.addEventListener('submit',e=>{e.preventDefault();location.hash='campaigns';});
   const intro=document.querySelector('.onboarding');
@@ -76,4 +76,5 @@ document.addEventListener('keydown',e=>{if(e.target.closest('input,textarea,butt
 render();
 
 function nfcNewUserPage(){return '<div class="nfc-entry-app"><main id="main" tabindex="-1" class="nfc-entry-scroll"><img class="nfc-entry-coin" src="assets/nfc-entry-coin.png" alt="Winter 2026 collection coin with winter clothing illustrations"><section class="nfc-entry-sheet" aria-labelledby="nfc-entry-title"><img class="nfc-entry-logo" src="assets/nfc-entry-logo.png" alt="Child and Family Services of Grand Erie Foundation"><p class="nfc-entry-detected">NFC detected</p><p class="nfc-entry-collection">From the coin collection #8</p><h1 id="nfc-entry-title">“Season of Sharing<br>Winter 2026”</h1></section></main><footer class="nfc-entry-footer"><a class="button orange" href="#impact/winter">View Projects</a></footer></div>';}
+
 
