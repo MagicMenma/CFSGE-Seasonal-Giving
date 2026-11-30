@@ -55,7 +55,7 @@ function initDonationInteractions(route) {
     });
     document.querySelector('#amount-form').addEventListener('submit', event => { event.preventDefault(); if (donationAmount >= 15) location.hash = 'handoff'; });
   }
-  if (route === 'handoff') donationTransitionTimer = setTimeout(() => { if (location.hash === '#handoff') location.hash = 'checkout'; }, 2200);
+  if (route === 'handoff') donationTransitionTimer = setTimeout(() => { if (location.hash === '#handoff') location.hash = 'checkout'; }, 1000);
   if (route === 'checkout') document.querySelector('#payment-preview-form').addEventListener('submit', event => { event.preventDefault(); location.hash = 'thank-you'; });
   if (route === 'thank-you') {
     document.querySelector('#hide-honour-name').addEventListener('change', event => { donationHideName = event.target.checked; });
@@ -70,3 +70,4 @@ function initDonationInteractions(route) {
     }));
   }
 }
+

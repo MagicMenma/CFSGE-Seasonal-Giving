@@ -11,6 +11,7 @@ function deliveryMap() {
 }
 function deliveryPage(option) {
  const method = option==='mail'?'mail':'pickup';
+ if(method==='pickup'&&!deliveryForm.email&&!deliveryForm.confirmation){deliveryForm.email='Example@gmail.com';deliveryForm.confirmation='Example@gmail.com';}
  return `<div class="fulfillment-app"><main id="main" tabindex="-1" class="delivery-screen" aria-labelledby="delivery-title"><a class="gift-back" href="#gift${giftSize?'/'+giftSize:''}" aria-label="Back to coin size selection">${uiIcon('back',20)}</a><h1 id="delivery-title">How would you like<br>to get your gift?</h1><nav class="delivery-options" aria-label="Delivery method">${[['pickup','Office Pickup','Local CFSGE office','▧'],['mail','Mail to Me','Free shipping','▱']].map(([key,title,sub,icon])=>`<a href="#delivery/${key}" ${method===key?'aria-current="page"':''}><span class="delivery-method-icon" aria-hidden="true">${deliveryMethodIcon(key)}</span><span><strong>${title}</strong><small>${sub}</small></span><i aria-hidden="true"></i></a>`).join('')}</nav><form id="delivery-form" data-method="${method}" novalidate>${method==='pickup'?`<section class="delivery-office">${deliveryMap()}<h2>CFSGE · Brantford office</h2><p>221 Henry St AA<br>Brantford, ON N3S 0G1</p></section>`:`<section class="delivery-address">${deliveryField('name','Full name','Diana Smith')}${deliveryField('street','Street address','123 Main Street')}<div class="delivery-field-row">${deliveryField('city','City','Brantford')}${deliveryField('postal','Postal code','N3T 1A1')}</div></section>`}<section class="delivery-email">${deliveryField('email',method==='pickup'?'Email for pickup code':'Email address','you@example.com','email')}${deliveryField('confirmation','Confirm email','Re-enter your email','email')}<p>We’ll email ${method==='pickup'?'your pickup code':'delivery updates'} to this address.</p></section><p class="delivery-error" role="status" id="delivery-error"></p><button class="button orange delivery-submit" type="submit">${method==='pickup'?'Confirm office pickup':'Confirm delivery address'}</button><p class="fulfillment-preview-note">Preview only — no request is submitted or email sent.</p></form></main></div>`;
 }
 function maskedDeliveryEmail() {
@@ -34,4 +35,5 @@ function initFulfillmentInteractions(route) {
   location.hash=form.dataset.method==='pickup'?'pickup-confirmed':'coin-delivery';
  });
 }
+
 
