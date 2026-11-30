@@ -143,7 +143,7 @@ function completedCommunityCard(key){
   const data=projectData[key],open=key==='summer';
   const title=key==='fall'?'Back-to-school kits for 64 kids':data.title;
   const target=key==='winter'?'href="#completed/winter"':open?'href="#summer-story"':'href="#community/completed" data-project-preview="'+key+'"';
-  return '<article class="project-card community-card"><div class="community-photo"><a '+target+'><img class="project-photo" src="assets/'+data.image+'" alt="'+data.alt+'"></a><button class="story-save" data-save-story="'+key+'" aria-label="'+(savedStories.has(key)?'Unsave':'Save')+' '+title+'" aria-pressed="'+savedStories.has(key)+'">'+storyStar(savedStories.has(key),key===(linkedNfcProject))+'</button></div><div class="project-card-content"><p class="completed-season">'+(open?'Summer · Open now':(key==='fall'?'Fall':'Winter')+' · Completed')+'</p><h2><a '+target+'>'+title+'</a></h2><div class="progress-track" role="progressbar" aria-label="Project progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+(open?0:100)+'"><span style="width:'+(open?0:100)+'%"></span></div><div class="project-card-footer"><span>'+(open?'0% · New stories to come':'100% · All stories read')+'</span><a '+target+'>'+(open?'Read stories':'Read again')+' '+uiIcon('arrow',16)+'</a></div></div></article>';
+  return '<article class="project-card community-card"><div class="community-photo"><a '+target+'><img class="project-photo" src="assets/'+data.image+'" alt="'+data.alt+'"></a><button class="story-save" data-save-story="'+key+'" aria-label="'+(savedStories.has(key)?'Unsave':'Save')+' '+title+'" aria-pressed="'+savedStories.has(key)+'">'+storyStar(savedStories.has(key),key===(linkedNfcProject))+'</button></div><div class="project-card-content"><p class="completed-season">'+(open?'Summer · Open now':(key==='fall'?'Fall':'Winter')+' · Completed')+'</p><h2><a '+target+'>'+title+'</a></h2><div class="progress-track" role="progressbar" aria-label="Project progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+(open?10:100)+'"><span style="width:'+(open?10:100)+'%"></span></div><div class="project-card-footer"><span>'+(open?'10% · New stories to come':'100% · All stories read')+'</span><a '+target+'>'+(open?'Read stories':'Read again')+' '+uiIcon('arrow',16)+'</a></div></div></article>';
 }
 function completedCommunityPage(){
   return '<div class="mobile-app stories-app q2-app"><main id="main" tabindex="-1" class="app-scroll community-scroll"><header><h1>Stories you’re<br>part of.</h1></header><section aria-label="Open projects">'+completedCommunityCard('summer')+'</section><hr class="community-divider"><section aria-label="Completed projects">'+['winter','games','fall'].map(completedCommunityCard).join('')+'</section></main>'+bottomNavigation('summer','stories').replace('href="#community"','href="#community/completed"')+'</div>';
@@ -175,8 +175,8 @@ function summerProjectPage(notes=false){
   page=page.replace('class="mobile-app detail-app stories-app"','class="mobile-app detail-app stories-app summer-story-app"')
     .replace('assets/project-winter.png','assets/project-summer.png').replace(projectData.winter.alt,projectData.summer.alt)
     .replace(projectData.winter.title,projectData.summer.title).replace(projectData.winter.description,'Camp, swimming and summer activities for local kids.')
-    .replace('<strong>73%</strong>','<strong>78%</strong>').replace('aria-valuenow="73"','aria-valuenow="78"').replace('width:73%','width:78%')
-    .replace('<strong>64</strong>','<strong>104</strong>').replace('aria-label="64 supporters"','aria-label="104 supporters"').replace('18 days left','3 days left')
+    .replace('<strong>73%</strong>','<strong>10%</strong>').replace('aria-valuenow="73"','aria-valuenow="10"').replace('width:73%','width:10%')
+    .replace('<strong>64</strong>','<strong>6</strong>').replace('aria-label="64 supporters"','aria-label="6 supporters"').replace('18 days left','43 days left')
     .replace('href="#community" aria-label="Back to community stories"','href="#community/completed" aria-label="Back to community stories"')
     .replace('href="#impact/winter"','href="#summer-story"').replace('href="#community-notes/winter"','href="#summer-story/notes"')
     .replace('href="#projects/winter"','href="#projects/summer"');
@@ -266,6 +266,7 @@ const summerFullStories=[
 function initSummerInteractions(){
  document.querySelectorAll('[data-read-summer]').forEach(button=>button.addEventListener('click',()=>{const story=summerStories[Number(button.dataset.readSummer)],dialog=document.querySelector('#preview-end');dialog.innerHTML='<h2 id="end-heading">'+story.title+'</h2><img class="dialog-project-photo" src="assets/'+story.image+'" alt="'+story.alt+'"><blockquote>“'+story.quote+'”</blockquote><p>'+escapeStory(summerFullStories[Number(button.dataset.readSummer)])+'</p><form method="dialog"><button class="button orange">Close</button></form>';dialog.showModal();}));
 }
+
 
 
 

@@ -5,7 +5,7 @@ function seasonalProjectData(key){
   const original=projectData[key];
   if(givingSeasonMode!=='summer')return original;
   if(['winter','games','spring'].includes(key))return {...original,state:'finished',status:'Completed',progress:100,days:'',footer:'All stories read',description:key==='winter'?'Coats, boots and hats funded. Thank you.':key==='games'?'Family games delivered. Thank you.':'Spring essentials funded. Thank you.'};
-  if(key==='summer')return {...original,state:'open',status:'Open now',progress:0,days:'New stories to come'};
+  if(key==='summer')return {...original,state:'open',status:'Open now',progress:10,days:'43 days left'};
   return {...original,state:'upcoming',status:'Opens Sep 30',progress:0,days:'',footer:'Not taking gifts yet',description:'School supplies and fresh starts for local kids this fall.'};
 }
 /* Project screens share the same layout and data, so season changes stay consistent. */
@@ -95,3 +95,4 @@ function initProjectInteractions() {
   const dialog = document.querySelector('#preview-end');
   dialog.onclick = event => { if (event.target === dialog) { const box = dialog.getBoundingClientRect(); if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) dialog.close(); } };
 }
+
